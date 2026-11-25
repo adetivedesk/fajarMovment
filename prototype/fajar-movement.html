@@ -1,0 +1,796 @@
+<title>The Fajr Movement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone-shaped app; full-bleed on phones, device frame on wide screens.
+   Identity from the Fajr Movement poster: night navy sky, gold arch and wordmark, sunrise glow. Deliberately single dark theme. */
+:root{
+  --bg:#06101F; --surface:#0C1C36; --surface-2:#122646; --line:#1F3760;
+  --ink:#F3F5FA; --muted:#9AA9C4;
+  --gold:#F5B82E; --gold-hi:#FFD86E; --gold-lo:#D98A12; --gold-ink:#1A1204; --gold-soft:rgba(245,184,46,.14);
+  --sunrise:#F07A2A;
+  --ok:#47C48A; --ok-soft:rgba(71,196,138,.15); --warn:#F2B64C; --warn-soft:rgba(242,182,76,.15); --bad:#F07870; --bad-soft:rgba(240,120,112,.15);
+  --f-display:"Montserrat","Noto Sans Tamil",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter","Noto Sans Tamil",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+html[lang="ta"] body{font-size:14.5px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.num{font-family:var(--f-display);font-variant-numeric:tabular-nums}
+
+.stage{min-height:100%;display:flex;justify-content:center;align-items:flex-start}
+.phone{position:relative;width:100%;max-width:430px;min-height:100vh;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column}
+@media (min-width:640px){
+  .stage{padding-block:28px;background:radial-gradient(ellipse at 50% 0%,#0F2348 0%,var(--bg) 60%)}
+  .phone{min-height:0;height:860px;max-height:calc(100vh - 56px);border-radius:34px;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(0,0,0,.8);overflow:hidden}
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand svg{width:30px;height:30px;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1;font-family:"Montserrat",sans-serif;font-weight:800;letter-spacing:.02em}
+.wm .a{font-size:9.5px;color:var(--ink)}
+.wm .b{font-size:13px;color:var(--gold)}
+.tb-r{display:flex;align-items:center;gap:6px}
+.seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+
+.content{flex:1;overflow-y:auto;padding-top:16px;padding-bottom:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.nav{display:flex;border-top:1px solid var(--line);background:var(--surface);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.nav button{flex:1;border:0;background:none;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted);border-radius:10px}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current="page"]{color:var(--gold)}
+
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+h1{font-size:22px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:16px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+html[lang="ta"] .eyebrow{letter-spacing:.02em;text-transform:none}
+
+.hd{display:flex;align-items:center;gap:8px}
+.hd > :first-child{min-width:0}
+.ib{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);background:none;color:var(--muted);font:700 12px/1 Georgia,"Times New Roman",serif;font-style:italic;display:grid;place-items:center;padding:0}
+.ib[aria-expanded="true"]{border-color:var(--gold);color:var(--gold-ink);background:var(--gold)}
+.tip{font-size:13px;color:var(--ink);background:var(--gold-soft);border:1px solid rgba(245,184,46,.3);border-radius:10px;padding:9px 11px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:8px}
+
+.btn{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:11px 14px;font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.primary{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));border-color:var(--gold-lo);color:var(--gold-ink);font-weight:700}
+.btn.block{width:100%}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+.flow{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.flow::-webkit-scrollbar{display:none}
+.flow .st{flex:1 0 auto;display:flex;flex-direction:column;gap:5px;min-width:52px}
+.flow .bar{height:4px;border-radius:4px;background:var(--line)}
+.flow .st.done .bar{background:var(--ok)}
+.flow .st.now .bar{background:var(--gold)}
+.flow .st.fail .bar{background:var(--bad)}
+.flow .lbl{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.flow .st.now .lbl{color:var(--gold)}
+
+.timecard{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbox{background:var(--surface-2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tbox .v{font-family:var(--f-display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.tbox.hl{background:var(--gold-soft)}
+.tbox.hl .v{color:var(--gold)}
+
+/* sunrise hero, like the poster */
+.hero{background:linear-gradient(180deg,#0A1A38 0%,#173264 48%,#7A4A3A 82%,#C8642A 100%);color:#FFF6E8;border-radius:18px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;isolation:isolate}
+.hero .arch{position:absolute;inset:-6px 12% auto;height:150%;z-index:-1;pointer-events:none}
+.hero .glow{position:absolute;left:50%;bottom:-60px;width:220px;height:140px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,214,110,.75),rgba(240,122,42,0) 70%);z-index:-1}
+.hero .eyebrow{color:var(--gold-hi)}
+.hero .big{font-family:"Montserrat",sans-serif;font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.hero .sub{color:#F1DFC8;font-size:13.5px}
+.brandhero{align-items:center;text-align:center;padding:26px 18px 22px}
+.brandhero svg.logo{width:64px;height:64px}
+.brandhero .w1{font-family:"Montserrat",sans-serif;font-weight:900;font-size:24px;letter-spacing:.01em;line-height:1}
+.brandhero .w2{font-family:"Montserrat",sans-serif;font-weight:900;font-size:30px;line-height:1;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 60%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brandhero .tag{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FFF0D6}
+html[lang="ta"] .brandhero .tag{letter-spacing:.04em;text-transform:none;font-size:13px}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.flabel{font-size:13px;font-weight:600}
+.input,select.input{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:15px}
+.input::placeholder{color:#6F80A0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface-2);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.note{font-size:12.5px;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:9px 11px}
+.locres{display:flex;align-items:center;gap:8px;font-size:13px}
+.locres.ok{color:var(--ok)} .locres.bad{color:var(--bad)}
+.locres svg{width:16px;height:16px;flex:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat .v{font-family:var(--f-display);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:15px;color:var(--muted);font-weight:600}
+.meter{height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi));border-radius:6px}
+
+.range{display:flex;flex-direction:column;gap:10px}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dates input{font-variant-numeric:tabular-nums}
+
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end}
+.day{display:flex;flex-direction:column;gap:3px;align-items:center}
+.day .sq{width:100%;aspect-ratio:1;max-width:100%;border-radius:4px;background:var(--line)}
+.sq.ok{background:var(--ok)} .sq.warn{background:var(--warn)} .sq.bad{background:var(--bad)}
+.day .d{font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;width:100%}
+.li:first-child{border-top:0}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-weight:800;font-family:"Montserrat",sans-serif;flex:none;font-size:13px}
+.li .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.li .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}
+.mini b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tag{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);padding:1px 6px;border-radius:6px}
+
+table.hist{width:100%;border-collapse:collapse;font-size:13px}
+table.hist th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.hist td{padding:8px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.hist td:last-child,table.hist th:last-child{text-align:right}
+
+/* full-screen ring */
+.ring{position:absolute;inset:0;z-index:50;background:linear-gradient(180deg,#061024 0%,#12285A 50%,#6E3F35 82%,#C25A26 100%);color:#FFF6E8;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(44px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(34px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));overflow:hidden;isolation:isolate}
+.ring .arch{position:absolute;left:8%;right:8%;top:24px;height:80%;z-index:-1;pointer-events:none;opacity:.8}
+.phone.fixedring .ring{position:fixed}
+.ring .who{display:flex;flex-direction:column;gap:8px;align-items:center}
+.ring .kind{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);font-weight:700}
+.ring .t{font-family:var(--f-display);font-size:26px;font-weight:800}
+.ring .clock{font-family:"Montserrat",sans-serif;font-size:60px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.ring .s{color:#E9D9C4;font-size:14px}
+.pulse{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:rgba(245,184,46,.16);position:relative}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,216,110,.6);animation:pulse 1.8s ease-out infinite}
+.pulse::after{animation-delay:.9s}
+.pulse svg{width:56px;height:56px;color:var(--gold-hi)}
+@keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulse::before,.pulse::after{animation:none}}
+.ring .acts{width:100%;display:flex;flex-direction:column;gap:12px}
+.ring .btn{border:0;padding:16px;font-size:16px;border-radius:16px}
+.ring .btn.go{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 60%,var(--gold-lo));color:var(--gold-ink);font-weight:800}
+.ring .btn.soft{background:rgba(255,255,255,.12);color:#FFF6E8}
+.ring .btn.no{background:rgba(214,84,74,.85);color:#fff}
+.hold{position:relative;overflow:hidden}
+.hold .fill{position:absolute;inset:0;background:rgba(255,255,255,.45);transform-origin:left;transform:scaleX(0)}
+.hold span{position:relative}
+.ring .timer{font-size:12.5px;color:#E3CDB2}
+
+.steps{display:flex;flex-direction:column;gap:10px}
+.stepi{display:flex;align-items:center;gap:10px;font-weight:500}
+.stepi .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);flex:none}
+.stepi.done .ic{background:var(--ok-soft);color:var(--ok)}
+.stepi .ic svg{width:15px;height:15px}
+.bigmark{font-family:var(--f-display);font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.toast{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:var(--gold-ink);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:700;z-index:60;width:max-content;max-width:calc(100% - 32px);text-align:center}
+</style>
+
+<div class="stage">
+  <div class="phone" id="phone">
+    <header class="topbar">
+      <div class="brand" aria-label="The Fajr Movement">
+        <svg viewBox="0 0 40 40" aria-hidden="true" class="logo-sm"><use href="#logo"/></svg>
+        <div class="wm"><span class="a">THE FAJR</span><span class="b">MOVEMENT</span></div>
+      </div>
+      <div class="tb-r">
+        <div class="seg" role="group" aria-label="View as">
+          <button id="roleMember" aria-pressed="true"></button>
+          <button id="roleAdmin" aria-pressed="false"></button>
+        </div>
+      </div>
+    </header>
+    <main class="content" id="screen"></main>
+    <nav class="nav" id="nav"></nav>
+    <div id="overlay"></div>
+    <div id="toast" class="toast" hidden></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset=".55" stop-color="#F5B82E"/><stop offset="1" stop-color="#D98A12"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <path d="M7 34V23C7 15 14 11.5 20 3.5C26 11.5 33 15 33 23v11" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12.5 30a7.5 7.5 0 0 1 15 0z" fill="url(#gold)"/>
+      <path d="M9.5 30h21" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M21.6 11.2a3.6 3.6 0 1 0 0 7.2a2.9 2.9 0 1 1 0-7.2z" fill="url(#gold)"/>
+    </symbol>
+    <symbol id="arch" viewBox="0 0 200 260" preserveAspectRatio="none">
+      <path d="M4 260V120C4 70 60 45 100 4C140 45 196 70 196 120V260" fill="none" stroke="url(#gold)" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+(function(){
+"use strict";
+/* ---------- icons ---------- */
+const I={
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5 10l2 2M19 10l-2 2"/></svg>',
+ alarm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>',
+ award:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ gps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>'
+};
+const ARCH='<svg class="arch" aria-hidden="true"><use href="#arch"/></svg>';
+
+/* ---------- language ---------- */
+const D={
+en:{
+ role_member:"Member",role_admin:"Admin",
+ nav_today:"Today",nav_report:"Report",nav_settings:"Settings",nav_community:"Community",nav_class:"Class",nav_marks:"Marks",
+ tagline:"Rise • Pray • Lead • Serve",
+ setup_title:"Set your schedule",settings_title:"Settings",
+ tip_setup:"Your location is used to work out today's Fajr time and when to ring you.",
+ name:"Your name",name_ph:"e.g. Ahmad",language:"Language",
+ location:"Location",gps:"Use my GPS location",or_type:"or type your city",city_ph:"e.g. Riyadh, Saudi Arabia",
+ city_found:c=>`Found: ${c}`,city_none:"City not found. Try a nearby big city or use GPS.",gps_fail:"GPS isn't available in this preview. Type your city instead.",gps_ok:"Location found",near:c=>`My location (near ${c})`,
+ tip_location:"Fajr time is calculated from your location. The right calculation method for your country is picked automatically.",
+ wake_title:"Wake-up call",ring_before:"Ring me before Fajr",at_fajr:"At Fajr",min:"min",snooze_len:"Snooze length",snooze_n:"Snoozes allowed",
+ tip_wake:"Your phone rings full-screen like a call. Hold \"I'm awake\" to stop it.",
+ preview:"Today's times",fajr:"Fajr",wakecall:"Wake-up call",classcall:"Class call",sunrise:"Sunrise",
+ highlat:"Fajr can't be calculated here today.",
+ class:"Class",set_by_admin:"Set by admin",after_fajr:n=>`${n} min after Fajr`,daily_at:x=>`Daily at ${x}`,join_within:n=>`join within ${n} min`,
+ save_start:"Save and start",save:"Save",enter_name:"Enter your name to continue",enter_city:"Pick your location to continue",saved_first:"Saved. Your first wake-up call is set.",saved:"Saved",reset_all:"Reset prototype",
+ salam:n=>`Assalamu alaikum, ${n}`,
+ p1:"Process 1",p2:"Process 2",p3:"Process 3",fajr_wakeup:"Fajr wake-up",
+ tip_p1:(s,m)=>`Rings full-screen at your wake-up time. You can snooze ${s}× for ${m} min.`,
+ tip_p2:w=>`Tap Join within ${w} min of the call to be marked present.`,
+ scheduled:"Scheduled",snoozed_n:n=>`Snoozed ${n}×`,ready:"Ready",waiting:"Waiting",
+ test_wake:"Test wake-up call",test_class:"Test class call",ringing_in:n=>`Ringing in ${n}…`,
+ test_note:"Test mode: snooze = 5 s, an unanswered ring stops after 30 s, join window = 30 s.",
+ reset_day:"Reset today",day_reset:"Today reset",
+ woke_ontime:"Woke on time",woke_snoozed:"After snooze",missed:"Missed",present:"Present",absent:"Absent",
+ todays_result:"Today's result",marks_today:"marks today",att_now:(p,d)=>`Attendance ${p}% over ${d} days`,view_report:"View report",
+ f_start:"Start",f_wake:"Wake-up",f_class:"Class",f_joined:"Joined?",f_results:"Results",f_report:"Report",
+ ring_kind_wake:"Fajr wake-up call",ring_title_wake:"Time to wake up",fajr_at:x=>`Fajr at ${x}`,
+ hold_awake:"Hold: I'm awake",snooze_left:(m,l)=>`Snooze ${m} min · ${l} left`,no_snooze:"No snoozes left",
+ noans_snooze:s=>`No answer in ${s} s → auto-snooze`,noans_miss:s=>`No answer in ${s} s → missed`,
+ snoozed_toast:m=>`Snoozed. Ringing again in 5 s (${m} min in the real app).`,noanswer:"No answer. ",
+ wake_ok:"Successful wake-up. Class call is scheduled.",wake_missed:"Wake-up missed. Class call still goes ahead.",
+ ring_kind_class:"Class call",starts_at:(x,w)=>`Starts ${x} · join within ${w} min`,join:"Join class",cant_join:"Can't join today",window_closes:s=>`Join window closes in ${s} s`,
+ joined_title:"You joined the class",missed_title:"You missed the class",
+ s_db:"Update database",s_pct:"Calculate %",s_marks:"Give marks",report_updated:"Report updated",
+ report:"Report",att:"Attendance",wokefajr:"Woke for Fajr",total_marks:"Total marks",grade:"Grade",
+ of_days:(a,b)=>`${a} of ${b} days`,of_possible:p=>`${p}% of possible`,
+ daystrip:"Day by day",legend_top:"Top: wake-up",legend_bottom:"Bottom: class",good:"Good",snoozed:"Snoozed",
+ daily_log:"Daily log",date:"Date",marks:"Marks",no_days:"No days in this period.",ex_note:"Earlier days are example data. Today's test run is real.",remove_ex:"Remove example days",ex:"ex",
+ tip_report:"Marks follow the admin's marking rules. The grade is the percent of possible marks.",
+ community:"Community",members_n:n=>`${n} members`,tip_community:"Everyone in the movement. Tap a member to see their report. Rows tagged example are sample data.",
+ period:"Period",from:"From",to:"To",r_today:"Today",r_7:"7 days",r_30:"30 days",r_custom:"Custom",bad_range:"The From date must be on or before the To date.",
+ present_days:"Present",member_days:(a,b)=>`${a} of ${b} member-days`,avg_att:"Average attendance",you:"you",example:"example",back:"Community",
+ class_schedule:"Class schedule",tip_class:"Every member gets a class call at this time. Tapping Join opens the meeting link and marks them present.",
+ class_name:"Class name",class_time:"Class time",after_mode:"After Fajr",fixed_mode:"Fixed time",min_after:"Minutes after Fajr",time:"Time",join_window:"Join window",link:"Meeting link",
+ class_prev:(c,x,f)=>`In ${c}, today's class call is at ${x} (Fajr ${f}).`,bad_link:"Enter a meeting link that starts with https://",class_saved:"Class schedule saved",
+ marks_title:"Marks and grades",tip_marks:"How each day is scored. Changes recalculate every report.",wakeup:"Wake-up",ontime:"On time",after_snooze:"After snooze",
+ grade_bounds:"Grade boundaries",a_from:"A from %",b_from:"B from %",c_from:"C from %",tip_grade:"Percent of possible marks in the period. Below C is D.",
+ best_day:(a,b)=>`Best day = ${a} marks. Snoozed and absent = ${b}.`,rules_saved:"Marking rules saved",info:"More info"
+},
+ta:{
+ role_member:"உறுப்பினர்",role_admin:"நிர்வாகி",
+ nav_today:"இன்று",nav_report:"அறிக்கை",nav_settings:"அமைப்புகள்",nav_community:"சமூகம்",nav_class:"வகுப்பு",nav_marks:"மதிப்பெண்",
+ tagline:"எழு • தொழு • வழிநடத்து • சேவை செய்",
+ setup_title:"உங்கள் அட்டவணையை அமைக்கவும்",settings_title:"அமைப்புகள்",
+ tip_setup:"இன்றைய ஃபஜ்ர் நேரத்தையும் உங்களை எழுப்பும் நேரத்தையும் கணக்கிட உங்கள் இருப்பிடம் பயன்படுத்தப்படும்.",
+ name:"உங்கள் பெயர்",name_ph:"எ.கா. அஹ்மத்",language:"மொழி",
+ location:"இருப்பிடம்",gps:"என் GPS இருப்பிடம்",or_type:"அல்லது உங்கள் நகரத்தை உள்ளிடவும்",city_ph:"எ.கா. Riyadh, Saudi Arabia",
+ city_found:c=>`கண்டறியப்பட்டது: ${c}`,city_none:"நகரம் கிடைக்கவில்லை. அருகிலுள்ள பெரிய நகரத்தை உள்ளிடவும் அல்லது GPS பயன்படுத்தவும்.",gps_fail:"இந்த முன்னோட்டத்தில் GPS கிடைக்காது. உங்கள் நகரத்தை உள்ளிடவும்.",gps_ok:"இருப்பிடம் கண்டறியப்பட்டது",near:c=>`என் இருப்பிடம் (${c} அருகில்)`,
+ tip_location:"ஃபஜ்ர் நேரம் உங்கள் இருப்பிடத்திலிருந்து கணக்கிடப்படுகிறது. உங்கள் நாட்டிற்கான கணக்கீட்டு முறை தானாகத் தேர்ந்தெடுக்கப்படும்.",
+ wake_title:"எழுப்பும் அழைப்பு",ring_before:"ஃபஜ்ருக்கு எத்தனை நிமிடம் முன்",at_fajr:"ஃபஜ்ர் நேரத்தில்",min:"நிமி",snooze_len:"ஸ்னூஸ் நேரம்",snooze_n:"ஸ்னூஸ் எண்ணிக்கை",
+ tip_wake:"உங்கள் போன் அழைப்பைப் போல முழுத் திரையில் ஒலிக்கும். நிறுத்த \"நான் எழுந்துவிட்டேன்\" பொத்தானை அழுத்திப் பிடிக்கவும்.",
+ preview:"இன்றைய நேரங்கள்",fajr:"ஃபஜ்ர்",wakecall:"எழுப்பும் அழைப்பு",classcall:"வகுப்பு அழைப்பு",sunrise:"சூரிய உதயம்",
+ highlat:"இன்று இங்கு ஃபஜ்ர் நேரத்தைக் கணக்கிட முடியாது.",
+ class:"வகுப்பு",set_by_admin:"நிர்வாகி அமைத்தது",after_fajr:n=>`ஃபஜ்ருக்கு ${n} நிமி பின்`,daily_at:x=>`தினமும் ${x}`,join_within:n=>`${n} நிமிடத்திற்குள் சேரவும்`,
+ save_start:"சேமித்து தொடங்கு",save:"சேமி",enter_name:"தொடர உங்கள் பெயரை உள்ளிடவும்",enter_city:"தொடர உங்கள் இருப்பிடத்தைத் தேர்ந்தெடுக்கவும்",saved_first:"சேமிக்கப்பட்டது. உங்கள் முதல் எழுப்பும் அழைப்பு அமைக்கப்பட்டது.",saved:"சேமிக்கப்பட்டது",reset_all:"முன்மாதிரியை மீட்டமை",
+ salam:n=>`அஸ்ஸலாமு அலைக்கும், ${n}`,
+ p1:"படி 1",p2:"படி 2",p3:"படி 3",fajr_wakeup:"ஃபஜ்ர் எழுதல்",
+ tip_p1:(s,m)=>`உங்கள் எழும் நேரத்தில் முழுத் திரையில் ஒலிக்கும். ${m} நிமிடத்திற்கு ${s} முறை ஸ்னூஸ் செய்யலாம்.`,
+ tip_p2:w=>`வருகை பதிவாக, அழைப்பு வந்த ${w} நிமிடத்திற்குள் "சேர்" அழுத்தவும்.`,
+ scheduled:"திட்டமிடப்பட்டது",snoozed_n:n=>`${n} முறை ஸ்னூஸ்`,ready:"தயார்",waiting:"காத்திருக்கிறது",
+ test_wake:"எழுப்பும் அழைப்பைச் சோதி",test_class:"வகுப்பு அழைப்பைச் சோதி",ringing_in:n=>`${n} வி-ல் ஒலிக்கும்…`,
+ test_note:"சோதனை முறை: ஸ்னூஸ் = 5 வி, பதிலில்லா அழைப்பு 30 வி-ல் நிற்கும், சேரும் நேரம் = 30 வி.",
+ reset_day:"இன்றை மீட்டமை",day_reset:"இன்று மீட்டமைக்கப்பட்டது",
+ woke_ontime:"நேரத்தில் எழுந்தார்",woke_snoozed:"ஸ்னூஸுக்குப் பின்",missed:"தவறியது",present:"வருகை",absent:"வரவில்லை",
+ todays_result:"இன்றைய முடிவு",marks_today:"இன்றைய மதிப்பெண்",att_now:(p,d)=>`${d} நாட்களில் வருகை ${p}%`,view_report:"அறிக்கையைப் பார்",
+ f_start:"தொடக்கம்",f_wake:"எழுதல்",f_class:"வகுப்பு",f_joined:"சேர்ந்தாரா?",f_results:"முடிவு",f_report:"அறிக்கை",
+ ring_kind_wake:"ஃபஜ்ர் எழுப்பும் அழைப்பு",ring_title_wake:"எழுந்திருங்கள்",fajr_at:x=>`ஃபஜ்ர் ${x}`,
+ hold_awake:"அழுத்திப் பிடி: நான் எழுந்துவிட்டேன்",snooze_left:(m,l)=>`ஸ்னூஸ் ${m} நிமி · ${l} மீதம்`,no_snooze:"ஸ்னூஸ் மீதமில்லை",
+ noans_snooze:s=>`${s} வி-ல் பதில் இல்லையெனில் → தானாக ஸ்னூஸ்`,noans_miss:s=>`${s} வி-ல் பதில் இல்லையெனில் → தவறியது`,
+ snoozed_toast:m=>`ஸ்னூஸ் செய்யப்பட்டது. 5 வி-ல் மீண்டும் ஒலிக்கும் (உண்மையான செயலியில் ${m} நிமி).`,noanswer:"பதில் இல்லை. ",
+ wake_ok:"வெற்றிகரமாக எழுந்தீர்கள். வகுப்பு அழைப்பு திட்டமிடப்பட்டது.",wake_missed:"எழுதல் தவறியது. வகுப்பு அழைப்பு தொடரும்.",
+ ring_kind_class:"வகுப்பு அழைப்பு",starts_at:(x,w)=>`${x}-க்கு தொடங்கும் · ${w} நிமிடத்திற்குள் சேரவும்`,join:"வகுப்பில் சேர்",cant_join:"இன்று சேர முடியாது",window_closes:s=>`${s} வி-ல் சேரும் நேரம் முடியும்`,
+ joined_title:"நீங்கள் வகுப்பில் சேர்ந்தீர்கள்",missed_title:"நீங்கள் வகுப்பைத் தவறவிட்டீர்கள்",
+ s_db:"தரவுத்தளம் புதுப்பிப்பு",s_pct:"சதவீதம் கணக்கீடு",s_marks:"மதிப்பெண் வழங்கல்",report_updated:"அறிக்கை புதுப்பிக்கப்பட்டது",
+ report:"அறிக்கை",att:"வருகை",wokefajr:"ஃபஜ்ருக்கு எழுந்தது",total_marks:"மொத்த மதிப்பெண்",grade:"தரம்",
+ of_days:(a,b)=>`${b} நாட்களில் ${a}`,of_possible:p=>`சாத்தியமானதில் ${p}%`,
+ daystrip:"நாள் வாரியாக",legend_top:"மேல்: எழுதல்",legend_bottom:"கீழ்: வகுப்பு",good:"சரி",snoozed:"ஸ்னூஸ்",
+ daily_log:"தினசரி பதிவு",date:"தேதி",marks:"மதிப்பெண்",no_days:"இந்தக் காலத்தில் பதிவுகள் இல்லை.",ex_note:"முந்தைய நாட்கள் மாதிரித் தரவு. இன்றைய சோதனை உண்மையானது.",remove_ex:"மாதிரி நாட்களை நீக்கு",ex:"மா",
+ tip_report:"மதிப்பெண்கள் நிர்வாகியின் விதிகளின்படி வழங்கப்படும். தரம் மொத்த சதவீதத்தின் அடிப்படையில்.",
+ community:"சமூகம்",members_n:n=>`${n} உறுப்பினர்கள்`,tip_community:"இயக்கத்தில் உள்ள அனைவரும். அறிக்கையைப் பார்க்க ஒருவரைத் தொடவும். \"மாதிரி\" எனக் குறிக்கப்பட்டவை மாதிரித் தரவு.",
+ period:"காலம்",from:"முதல்",to:"வரை",r_today:"இன்று",r_7:"7 நாட்கள்",r_30:"30 நாட்கள்",r_custom:"தேர்வு",bad_range:"\"முதல்\" தேதி \"வரை\" தேதிக்கு முன் இருக்க வேண்டும்.",
+ present_days:"வருகை",member_days:(a,b)=>`${b} உறுப்பினர்-நாட்களில் ${a}`,avg_att:"சராசரி வருகை",you:"நீங்கள்",example:"மாதிரி",back:"சமூகம்",
+ class_schedule:"வகுப்பு அட்டவணை",tip_class:"அனைத்து உறுப்பினர்களுக்கும் இந்த நேரத்தில் வகுப்பு அழைப்பு வரும். \"சேர்\" அழுத்தினால் கூட்ட இணைப்பு திறந்து வருகை பதிவாகும்.",
+ class_name:"வகுப்பின் பெயர்",class_time:"வகுப்பு நேரம்",after_mode:"ஃபஜ்ருக்குப் பின்",fixed_mode:"நிலையான நேரம்",min_after:"ஃபஜ்ருக்குப் பின் நிமிடங்கள்",time:"நேரம்",join_window:"சேரும் நேரம்",link:"கூட்ட இணைப்பு",
+ class_prev:(c,x,f)=>`${c}-ல் இன்றைய வகுப்பு அழைப்பு ${x} (ஃபஜ்ர் ${f}).`,bad_link:"https:// என்று தொடங்கும் இணைப்பை உள்ளிடவும்",class_saved:"வகுப்பு அட்டவணை சேமிக்கப்பட்டது",
+ marks_title:"மதிப்பெண் மற்றும் தரம்",tip_marks:"ஒவ்வொரு நாளும் எப்படி மதிப்பிடப்படுகிறது. மாற்றினால் அனைத்து அறிக்கைகளும் மீண்டும் கணக்கிடப்படும்.",wakeup:"எழுதல்",ontime:"நேரத்தில்",after_snooze:"ஸ்னூஸுக்குப் பின்",
+ grade_bounds:"தர வரம்புகள்",a_from:"A (% முதல்)",b_from:"B (% முதல்)",c_from:"C (% முதல்)",tip_grade:"அந்தக் காலத்தின் மொத்த மதிப்பெண் சதவீதம். C-க்குக் கீழ் D.",
+ best_day:(a,b)=>`சிறந்த நாள் = ${a} மதிப்பெண். ஸ்னூஸ் + வரவில்லை = ${b}.`,rules_saved:"மதிப்பெண் விதிகள் சேமிக்கப்பட்டன",info:"மேலும் தகவல்"
+}};
+function t(k,...a){const v=(D[S.lang]&&D[S.lang][k]!==undefined)?D[S.lang][k]:D.en[k];return typeof v==="function"?v(...a):v}
+
+/* ---------- storage (best effort) ---------- */
+const KEY="fajr-movement-proto-v2";
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- prayer time calc (Fajr) ---------- */
+const COUNTRY={ // calculation angle chosen automatically per country
+ "Saudi Arabia":18.5,"India":18,"Sri Lanka":18,"Pakistan":18,"Bangladesh":18,"UAE":18.2,"Qatar":18,"Kuwait":18,"Oman":18,"Bahrain":18,
+ "Malaysia":20,"Singapore":20,"Indonesia":20,"Egypt":19.5,"Turkey":18,"United Kingdom":18
+};
+const CITIES=[
+ ["Riyadh","ரியாத்","Saudi Arabia",24.7136,46.6753,3],["Jeddah","ஜித்தா","Saudi Arabia",21.4858,39.1925,3],["Makkah","மக்கா","Saudi Arabia",21.4225,39.8262,3,["mecca"]],
+ ["Madinah","மதீனா","Saudi Arabia",24.5247,39.5692,3,["medina"]],["Dammam","தம்மாம்","Saudi Arabia",26.4207,50.0888,3],["Khobar","கோபார்","Saudi Arabia",26.2172,50.1971,3,["al khobar"]],
+ ["Jubail","ஜுபைல்","Saudi Arabia",27.0046,49.646,3],["Hofuf","ஹுஃபூஃப்","Saudi Arabia",25.3833,49.5864,3,["al ahsa","al hasa"]],["Taif","தாயிஃப்","Saudi Arabia",21.2703,40.4158,3],
+ ["Abha","அப்ஹா","Saudi Arabia",18.2465,42.5117,3],["Tabuk","தபூக்","Saudi Arabia",28.3835,36.5662,3],["Buraidah","புரைதா","Saudi Arabia",26.3592,43.9818,3],
+ ["Hail","ஹாயில்","Saudi Arabia",27.5114,41.7208,3],["Yanbu","யான்பு","Saudi Arabia",24.0895,38.0618,3],["Jizan","ஜிசான்","Saudi Arabia",16.8892,42.5511,3],["Najran","நஜ்ரான்","Saudi Arabia",17.565,44.2289,3],
+ ["Chennai","சென்னை","India",13.0827,80.2707,5.5],["Coimbatore","கோயம்புத்தூர்","India",11.0168,76.9558,5.5],["Madurai","மதுரை","India",9.9252,78.1198,5.5],
+ ["Tiruchirappalli","திருச்சி","India",10.7905,78.7047,5.5,["trichy"]],["Tirunelveli","திருநெல்வேலி","India",8.7139,77.7567,5.5],["Vellore","வேலூர்","India",12.9165,79.1325,5.5],
+ ["Salem","சேலம்","India",11.6643,78.146,5.5],["Erode","ஈரோடு","India",11.341,77.7172,5.5],["Thanjavur","தஞ்சாவூர்","India",10.787,79.1378,5.5],
+ ["Kayalpatnam","காயல்பட்டினம்","India",8.5698,78.1236,5.5],["Nagapattinam","நாகப்பட்டினம்","India",10.7672,79.8449,5.5],["Ambur","ஆம்பூர்","India",12.7904,78.7166,5.5],
+ ["Vaniyambadi","வாணியம்பாடி","India",12.6819,78.6208,5.5],["Kilakarai","கீழக்கரை","India",9.2316,78.7845,5.5],["Bengaluru","பெங்களூரு","India",12.9716,77.5946,5.5,["bangalore"]],
+ ["Hyderabad","ஹைதராபாத்","India",17.385,78.4867,5.5],["Mumbai","மும்பை","India",19.076,72.8777,5.5],["Delhi","டெல்லி","India",28.6139,77.209,5.5,["new delhi"]],
+ ["Colombo","கொழும்பு","Sri Lanka",6.9271,79.8612,5.5],["Kandy","கண்டி","Sri Lanka",7.2906,80.6337,5.5],
+ ["Dubai","துபாய்","UAE",25.2048,55.2708,4],["Abu Dhabi","அபுதாபி","UAE",24.4539,54.3773,4],["Sharjah","ஷார்ஜா","UAE",25.3463,55.4209,4],
+ ["Doha","தோஹா","Qatar",25.2854,51.531,3],["Kuwait City","குவைத்","Kuwait",29.3759,47.9774,3,["kuwait"]],["Muscat","மஸ்கட்","Oman",23.588,58.3829,4],["Manama","மனாமா","Bahrain",26.2285,50.586,3],
+ ["Kuala Lumpur","கோலாலம்பூர்","Malaysia",3.139,101.6869,8,["kl"]],["Singapore","சிங்கப்பூர்","Singapore",1.3521,103.8198,8],["Jakarta","ஜகார்த்தா","Indonesia",-6.2088,106.8456,7],
+ ["Karachi","கராச்சி","Pakistan",24.8607,67.0011,5],["Lahore","லாகூர்","Pakistan",31.5204,74.3587,5],["Dhaka","டாக்கா","Bangladesh",23.8103,90.4125,6],
+ ["Cairo","கெய்ரோ","Egypt",30.0444,31.2357,2],["Istanbul","இஸ்தான்புல்","Turkey",41.0082,28.9784,3],["London","லண்டன்","United Kingdom",51.5072,-0.1276,0]
+].map(([n,ta,country,lat,lng,tz,al])=>({n,ta,country,lat,lng,tz,al:al||[]}));
+const cityLabel=c=>(S.lang==="ta"?c.ta:c.n)+", "+c.country;
+function findCity(q){
+ const first=q.toLowerCase().split(",")[0].trim();if(!first)return null;
+ const exact=CITIES.find(c=>c.n.toLowerCase()===first||c.ta===first||c.al.includes(first));
+ if(exact)return exact;
+ if(first.length>=3)return CITIES.find(c=>c.n.toLowerCase().startsWith(first)||c.ta.startsWith(first)||c.al.some(a=>a.startsWith(first)))||null;
+ return null;
+}
+function nearestCity(lat,lng){let best=null,bd=1e9;CITIES.forEach(c=>{const d=(c.lat-lat)**2+((c.lng-lng)*Math.cos(lat*Math.PI/180))**2;if(d<bd){bd=d;best=c}});return best}
+
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const fixA=a=>{a=a%360;return a<0?a+360:a}, fixH=h=>{h=h%24;return h<0?h+24:h};
+function julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){const D=jd-2451545,g=fixA(357.529+.98560028*D),q=fixA(280.459+.98564736*D),L=fixA(q+1.915*Math.sin(rad(g))+.02*Math.sin(rad(2*g))),e=23.439-.00000036*D;
+ const RA=fixH(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15);return{decl:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:q/15-RA}}
+function prayerTimes(date,lat,lng,tz,angle){
+ const jd=julian(date.getFullYear(),date.getMonth()+1,date.getDate())-lng/(15*24);
+ function at(tt,a){const p=sunPos(jd+tt/24),noon=fixH(12-p.eqt);
+  const c=(-Math.sin(rad(a))-Math.sin(rad(p.decl))*Math.sin(rad(lat)))/(Math.cos(rad(p.decl))*Math.cos(rad(lat)));
+  if(c<-1||c>1)return NaN;return noon-deg(Math.acos(c))/15}
+ const adj=tz-lng/15;return{fajr:fixH(at(5,angle)+adj),sunrise:fixH(at(6,.833)+adj)};
+}
+const pad=n=>String(n).padStart(2,"0");
+function hm(h){if(isNaN(h))return"--:--";let m=Math.round(h*60);m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+":"+pad(m%60)}
+function toMin(s){const[a,b]=s.split(":").map(Number);return a*60+b}
+
+/* ---------- state ---------- */
+const RULES_DEFAULT={wakeOnTime:5,wakeSnoozed:3,wakeMissed:0,present:5,absent:0,gradeA:90,gradeB:75,gradeC:60};
+function dkey(d=new Date()){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function addDays(k,n){const d=new Date(k+"T12:00");d.setDate(d.getDate()+n);return dkey(d)}
+function seeded(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function sampleHistory(seed,skill,days,includeToday){const r=seeded(seed),out=[],today=dkey();
+ for(let i=days;i>=(includeToday?0:1);i--){const x=r(),y=r();
+  const wake=x<skill?"ontime":x<skill+.15?"snoozed":"missed";const cls=(wake==="missed"?y<.35:y<skill+.1)?"present":"absent";
+  out.push({date:addDays(today,-i),wake,snoozes:wake==="snoozed"?1:0,cls})}return out}
+function fresh(){return{
+ lang:"en",role:"member",tab:"today",setupDone:false,
+ me:{name:"",place:null,offset:10,snoozeMin:5,maxSnooze:2},
+ cls:{title:"Morning Quran Class",mode:"after",after:30,fixed:"05:45",link:"https://meet.google.com/",window:10},
+ rules:{...RULES_DEFAULT},
+ run:{stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()},
+ myHistory:sampleHistory(7,.6,20,false).map(h=>({...h,example:true})),
+ members:[
+  {id:"m1",name:"Abdullah Rahman",hist:sampleHistory(11,.8,45,true)},
+  {id:"m2",name:"Bilal Hassan",hist:sampleHistory(23,.55,45,true)},
+  {id:"m3",name:"Faizal Ahamed",hist:sampleHistory(37,.9,45,true)},
+  {id:"m4",name:"Hamza Yusuf",hist:sampleHistory(41,.35,45,true)},
+  {id:"m5",name:"Imran Sheriff",hist:sampleHistory(53,.7,45,true)},
+  {id:"m6",name:"Mohamed Irfan",hist:sampleHistory(67,.62,45,true)}
+ ],
+ range:{preset:"7",from:addDays(dkey(),-6),to:dkey()},
+ adminView:null
+}}
+let S=load()||fresh();
+if(S.run.date!==dkey())S.run={stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()};
+document.documentElement.lang=S.lang;
+
+function times(place){
+ const p0=place||S.me.place;if(!p0)return{fajr:NaN,sunrise:NaN,wake:NaN,cls:NaN};
+ const p=prayerTimes(new Date(),p0.lat,p0.lng,p0.tz,COUNTRY[p0.country]||18);
+ const wake=p.fajr-S.me.offset/60;
+ const cls=S.cls.mode==="after"?p.fajr+S.cls.after/60:toMin(S.cls.fixed)/60;
+ return{fajr:p.fajr,sunrise:p.sunrise,wake,cls};
+}
+function placeName(p){if(!p)return"";if(p.gps){const c=CITIES.find(x=>x.n===p.near);return t("near",c?(S.lang==="ta"?c.ta:c.n):p.near)}const c=CITIES.find(x=>x.n===p.n);return c?cityLabel(c):p.n}
+function dayMarks(h){const R=S.rules;return(h.wake==="ontime"?R.wakeOnTime:h.wake==="snoozed"?R.wakeSnoozed:R.wakeMissed)+(h.cls==="present"?R.present:R.absent)}
+function maxDay(){return S.rules.wakeOnTime+S.rules.present}
+function summary(hist){const n=hist.length||1;const pres=hist.filter(h=>h.cls==="present").length;const woke=hist.filter(h=>h.wake!=="missed").length;
+ const marks=hist.reduce((a,h)=>a+dayMarks(h),0),max=hist.length*maxDay();const pct=max?Math.round(marks/max*100):0;
+ const R=S.rules,grade=!hist.length?"–":pct>=R.gradeA?"A":pct>=R.gradeB?"B":pct>=R.gradeC?"C":"D";
+ return{days:hist.length,pres,woke,att:hist.length?Math.round(pres/n*100):0,wakePct:hist.length?Math.round(woke/n*100):0,marks,max,pct,grade}}
+function myFullHistory(){const h=[...S.myHistory];if(S.run.stage==="done")h.push({date:S.run.date,wake:S.run.wake,snoozes:S.run.snoozes,cls:S.run.cls});return h}
+const inRange=h=>h.date>=S.range.from&&h.date<=S.range.to;
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const screen=$("#screen"),nav=$("#nav"),overlay=$("#overlay"),phone=$("#phone");
+let toastT;function toast(msg){const el=$("#toast");el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
+function initials(n){return(n||"?").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase()}
+const wakeL=w=>({ontime:[t("woke_ontime"),"ok"],snoozed:[t("woke_snoozed"),"warn"],missed:[t("missed"),"bad"]})[w];
+const clsL=c=>({present:[t("present"),"ok"],absent:[t("absent"),"bad"]})[c];
+function pill(txt,k){return`<span class="pill ${k||""}"><span class="dot"></span>${txt}</span>`}
+function fmtDate(k){return new Date(k+"T12:00").toLocaleDateString(S.lang==="ta"?"ta-IN":"en-GB",{weekday:"short",day:"numeric",month:"short"})}
+let tipN=0;
+/* heading with an (i) button that reveals the explanation */
+function hd(tag,text,tip,eyebrow){const id="tip"+(++tipN);
+ return`<div class="stack" style="gap:6px">${eyebrow?`<span class="eyebrow">${eyebrow}</span>`:""}<div class="hd"><${tag}>${text}</${tag}>${tip?`<button class="ib" aria-expanded="false" aria-controls="${id}" aria-label="${t("info")}">i</button>`:""}</div>${tip?`<p class="tip" id="${id}" hidden>${tip}</p>`:""}</div>`}
+screen.addEventListener("click",e=>{const b=e.target.closest(".ib");if(!b)return;const tp=document.getElementById(b.getAttribute("aria-controls"));const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",open);tp.hidden=!open});
+
+/* ---------- role / nav ---------- */
+$("#roleMember").onclick=()=>{S.role="member";S.tab="today";save();render()};
+$("#roleAdmin").onclick=()=>{S.role="admin";S.tab="community";S.adminView=null;save();render()};
+function renderNav(){
+ if(S.role==="member"&&!S.setupDone){nav.hidden=true;return}
+ nav.hidden=false;
+ const tabs=S.role==="member"?[["today",t("nav_today"),I.alarm],["report",t("nav_report"),I.chart],["settings",t("nav_settings"),I.gear]]:[["community",t("nav_community"),I.users],["class",t("nav_class"),I.book],["rules",t("nav_marks"),I.award]];
+ nav.innerHTML=tabs.map(([k,l,ic])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${ic}${l}</button>`).join("");
+ nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.adminView=null;save();render()});
+}
+function render(){
+ document.documentElement.lang=S.lang;tipN=0;
+ $("#roleMember").textContent=t("role_member");$("#roleAdmin").textContent=t("role_admin");
+ $("#roleMember").setAttribute("aria-pressed",S.role==="member");$("#roleAdmin").setAttribute("aria-pressed",S.role==="admin");
+ renderNav();
+ if(S.role==="member"){
+  if(!S.setupDone)renderSetup(true);
+  else({today:renderToday,report:()=>renderReport(S.me.name,myFullHistory(),{mine:true}),settings:()=>renderSetup(false)})[S.tab]();
+ }else{
+  if(S.adminView)renderMemberDetail(S.adminView);
+  else({community:renderCommunity,class:renderClassAdmin,rules:renderRules})[S.tab]();
+ }
+ screen.scrollTop=0;
+}
+
+/* ---------- START: setup / settings ---------- */
+function renderSetup(first){
+ const m=S.me;let place=m.place;
+ screen.innerHTML=`
+  ${first?`<section class="hero brandhero">${ARCH}<div class="glow"></div>
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
+    <div class="w1">THE FAJR</div><div class="w2">MOVEMENT</div><div class="tag">${t("tagline")}</div></section>`:""}
+  ${hd("h1",first?t("setup_title"):t("settings_title"),t("tip_setup"))}
+  <div class="card">
+   <div class="field"><span class="flabel">${t("language")}</span>
+    <div class="chips" id="langs"><button class="chip" data-l="en" aria-pressed="${S.lang==="en"}">English</button><button class="chip" data-l="ta" aria-pressed="${S.lang==="ta"}">தமிழ்</button></div></div>
+   <div class="field"><label for="nm">${t("name")}</label><input id="nm" class="input" placeholder="${t("name_ph")}" value="${esc(m.name)}" autocomplete="given-name"></div>
+  </div>
+  <div class="card">
+   ${hd("h2",t("location"),t("tip_location"))}
+   <button class="btn block" id="gps">${I.gps} ${t("gps")}</button>
+   <div class="or">${t("or_type")}</div>
+   <input id="city" class="input" list="citylist" placeholder="${t("city_ph")}" value="${place&&!place.gps?esc(placeName(place)):""}" autocomplete="off">
+   <datalist id="citylist">${CITIES.map(c=>`<option value="${esc(cityLabel(c))}"></option>`).join("")}</datalist>
+   <div class="locres" id="locres"></div>
+  </div>
+  <div class="card">
+   ${hd("h2",t("wake_title"),t("tip_wake"))}
+   <div class="field"><span class="flabel">${t("ring_before")}</span>
+    <div class="chips" id="offs">${[0,5,10,15,20,30].map(o=>`<button class="chip" data-o="${o}" aria-pressed="${m.offset===o}">${o?o+" "+t("min"):t("at_fajr")}</button>`).join("")}</div></div>
+   <div class="grid2">
+    <div class="field"><label for="sz">${t("snooze_len")}</label><select id="sz" class="input">${[3,5,10].map(v=>`<option ${v===m.snoozeMin?"selected":""} value="${v}">${v} ${t("min")}</option>`).join("")}</select></div>
+    <div class="field"><label for="ms">${t("snooze_n")}</label><select id="ms" class="input">${[0,1,2,3].map(v=>`<option ${v===m.maxSnooze?"selected":""} value="${v}">${v}</option>`).join("")}</select></div>
+   </div>
+  </div>
+  <div class="card" id="preview"></div>
+  <div class="card"><div class="row between"><h2>${t("class")}</h2><span class="tag">${t("set_by_admin")}</span></div>
+   <p class="small muted">${esc(S.cls.title)} · ${S.cls.mode==="after"?t("after_fajr",S.cls.after):t("daily_at",S.cls.fixed)} · ${t("join_within",S.cls.window)}</p></div>
+  <button class="btn primary block" id="saveSetup">${first?t("save_start"):t("save")}</button>
+  ${first?"":`<button class="btn ghost block" id="resetAll">${t("reset_all")}</button>`}
+ `;
+ function showRes(){const r=$("#locres");
+  if(place){r.className="locres ok";r.innerHTML=I.pin+`<span>${esc(t("city_found",placeName(place)))}</span>`}
+  else if($("#city").value.trim().length>=3){r.className="locres bad";r.innerHTML=I.x+`<span>${t("city_none")}</span>`}
+  else{r.className="locres";r.innerHTML=""}}
+ function prev(){
+  const old=m.offset;const tt=times(place);
+  $("#preview").innerHTML=`<span class="eyebrow">${t("preview")}</span>
+   <div class="timecard"><div class="tbox"><span class="small muted">${t("fajr")}</span><span class="v">${hm(tt.fajr)}</span></div>
+   <div class="tbox hl"><span class="small muted">${t("wakecall")}</span><span class="v">${hm(tt.wake)}</span></div>
+   <div class="tbox"><span class="small muted">${t("classcall")}</span><span class="v">${hm(tt.cls)}</span></div>
+   <div class="tbox"><span class="small muted">${t("sunrise")}</span><span class="v">${hm(tt.sunrise)}</span></div></div>
+   ${place&&isNaN(tt.fajr)?`<p class="note">${t("highlat")}</p>`:""}`}
+ showRes();prev();
+ $("#city").addEventListener("input",()=>{const c=findCity($("#city").value);place=c?{n:c.n,country:c.country,lat:c.lat,lng:c.lng,tz:c.tz}:null;showRes();prev()});
+ screen.querySelectorAll("#langs .chip").forEach(b=>b.onclick=()=>{m.name=$("#nm").value.trim();m.place=place;S.lang=b.dataset.l;save();render()});
+ screen.querySelectorAll("#offs .chip").forEach(b=>b.onclick=()=>{m.offset=+b.dataset.o;screen.querySelectorAll("#offs .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));prev()});
+ $("#gps").onclick=()=>{
+  const fail=()=>toast(t("gps_fail"));
+  try{if(!navigator.geolocation)return fail();
+   navigator.geolocation.getCurrentPosition(p=>{const lat=p.coords.latitude,lng=p.coords.longitude,nc=nearestCity(lat,lng);
+    place={gps:true,near:nc.n,country:nc.country,lat,lng,tz:-new Date().getTimezoneOffset()/60};$("#city").value="";showRes();prev();toast(t("gps_ok"))},fail,{timeout:6000})}catch(e){fail()}};
+ $("#saveSetup").onclick=()=>{m.name=$("#nm").value.trim();m.snoozeMin=+$("#sz").value;m.maxSnooze=+$("#ms").value;
+  if(!m.name){toast(t("enter_name"));$("#nm").focus();return}
+  if(!place){toast(t("enter_city"));$("#city").focus();return}
+  m.place=place;S.setupDone=true;S.tab="today";save();render();toast(first?t("saved_first"):t("saved"))};
+ if(!first)$("#resetAll").onclick=()=>{const l=S.lang;stopAll();S=fresh();S.lang=l;save();render()};
+}
+
+/* ---------- TODAY ---------- */
+function flowBar(){
+ const r=S.run,st=[[t("f_start"),"done"],
+  [t("f_wake"),r.wake?(r.wake==="missed"?"fail":"done"):(["idle","wake"].includes(r.stage)?"now":"")],
+  [t("f_class"),r.cls?"done":(r.stage==="class"?"now":"")],
+  [t("f_joined"),r.cls?(r.cls==="present"?"done":"fail"):""],
+  [t("f_results"),r.stage==="done"?"done":""],[t("f_report"),r.stage==="done"?"done":""]];
+ return`<div class="flow" aria-label="Progress">${st.map(([l,c])=>`<div class="st ${c}"><div class="bar"></div><span class="lbl">${l}</span></div>`).join("")}</div>`}
+function renderToday(){
+ const tt=times(),r=S.run,d=new Date();
+ const wakeStatus=r.wake?pill(...wakeL(r.wake)):r.snoozes?pill(t("snoozed_n",r.snoozes),"warn"):pill(t("scheduled"),"gold");
+ const clsStatus=r.cls?pill(...clsL(r.cls)):r.stage==="class"?pill(t("ready"),"gold"):pill(t("waiting"));
+ screen.innerHTML=`
+  <div class="stack" style="gap:4px"><span class="eyebrow">${d.toLocaleDateString(S.lang==="ta"?"ta-IN":"en-GB",{weekday:"long",day:"numeric",month:"long"})}</span><h1>${esc(t("salam",S.me.name))}</h1></div>
+  ${flowBar()}
+  <section class="hero">${ARCH}<div class="glow"></div>
+   <span class="eyebrow">${t("fajr")} · ${esc(placeName(S.me.place))}</span>
+   <div class="big">${hm(tt.fajr)}</div>
+   <p class="sub">${t("wakecall")} <b>${hm(tt.wake)}</b> · ${t("classcall")} <b>${hm(tt.cls)}</b></p>
+  </section>
+  <div class="card">
+   <div class="row between" style="align-items:flex-start">${hd("h2",t("fajr_wakeup"),t("tip_p1",S.me.maxSnooze,S.me.snoozeMin),t("p1"))}${wakeStatus}</div>
+   ${!r.wake?`<button class="btn primary block" id="testWake">${I.phone} ${t("test_wake")}</button>`:""}
+  </div>
+  <div class="card">
+   <div class="row between" style="align-items:flex-start">${hd("h2",esc(S.cls.title),t("tip_p2",S.cls.window),t("p2"))}${clsStatus}</div>
+   ${r.stage==="class"&&!r.cls?`<button class="btn primary block" id="testClass">${I.video} ${t("test_class")}</button>`:""}
+  </div>
+  ${r.stage==="done"?resultCard():""}
+  <p class="note">${t("test_note")}</p>
+  <button class="btn ghost block" id="resetDay">${t("reset_day")}</button>
+ `;
+ const tw=$("#testWake");if(tw)tw.onclick=()=>{unlockAudio();countdown(tw,openWakeRing)};
+ const tc=$("#testClass");if(tc)tc.onclick=()=>{unlockAudio();countdown(tc,openClassRing)};
+ $("#resetDay").onclick=()=>{stopAll();S.run={stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()};save();render();toast(t("day_reset"))};
+ const vr=$("#viewReport");if(vr)vr.onclick=()=>{S.tab="report";save();render()};
+}
+function resultCard(){const r=S.run,s=summary(myFullHistory());
+ return`<div class="card"><div class="stack" style="gap:4px"><span class="eyebrow">${t("p3")}</span><h2>${t("todays_result")}</h2></div>
+  <div class="row between"><div><div class="bigmark">${dayMarks(r)}<span class="muted" style="font-size:20px">/${maxDay()}</span></div><span class="small muted">${t("marks_today")}</span></div>
+  <div class="stack" style="align-items:flex-end">${pill(...wakeL(r.wake))}${pill(...clsL(r.cls))}</div></div>
+  <p class="small muted">${t("att_now",s.att,s.days)}</p>
+  <button class="btn block" id="viewReport">${I.chart} ${t("view_report")}</button></div>`}
+let cdTimer=null;
+function countdown(btn,fn){let n=3;btn.disabled=true;const tick=()=>{if(n===0){btn.disabled=false;fn();return}btn.textContent=t("ringing_in",n);n--;cdTimer=setTimeout(tick,1000)};tick()}
+
+/* ---------- ringing (audio + vibration) ---------- */
+let actx=null,ringNodes=null,vibT=null;
+function unlockAudio(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
+function startSound(){if(actx){try{const g=actx.createGain();g.gain.value=0;g.connect(actx.destination);
+ const o1=actx.createOscillator(),o2=actx.createOscillator();o1.frequency.value=880;o2.frequency.value=660;o1.connect(g);o2.connect(g);o1.start();o2.start();
+ const t0=actx.currentTime;for(let i=0;i<40;i++){const b=t0+i*1.5;g.gain.setValueAtTime(0,b);g.gain.linearRampToValueAtTime(.18,b+.05);g.gain.setValueAtTime(.18,b+.4);g.gain.linearRampToValueAtTime(0,b+.45);g.gain.linearRampToValueAtTime(.18,b+.55);g.gain.setValueAtTime(.18,b+.9);g.gain.linearRampToValueAtTime(0,b+.95)}
+ ringNodes={o1,o2,g}}catch(e){}}
+ try{if(navigator.vibrate){navigator.vibrate([600,300,600]);vibT=setInterval(()=>navigator.vibrate([600,300,600]),1600)}}catch(e){}}
+function stopSound(){try{if(ringNodes){ringNodes.o1.stop();ringNodes.o2.stop();ringNodes.g.disconnect();ringNodes=null}}catch(e){}clearInterval(vibT);try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+let ringTimer=null,snoozeTimer=null;
+function stopAll(){stopSound();clearInterval(ringTimer);clearTimeout(snoozeTimer);clearTimeout(cdTimer);overlay.innerHTML=""}
+function nowHM(){const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())}
+function ringShell({kind,title,sub,icon,acts}){
+ overlay.innerHTML=`<div class="ring" role="dialog" aria-modal="true" aria-label="${esc(title)}">${ARCH}
+  <div class="who"><span class="kind">${kind}</span><div class="clock">${nowHM()}</div><div class="t">${esc(title)}</div><p class="s">${sub}</p></div>
+  <div class="pulse">${icon}</div>
+  <div class="acts">${acts}<p class="timer" id="rtimer"></p></div></div>`;
+ phone.classList.toggle("fixedring",window.matchMedia("(max-width:639px)").matches);
+}
+function runTimer(secs,fmt,onEnd){let n=secs;const el=$("#rtimer");const f=()=>{el.textContent=fmt(n);if(n--<=0){clearInterval(ringTimer);onEnd()}};f();ringTimer=setInterval(f,1000)}
+
+/* Process 1: wake ring */
+function openWakeRing(){
+ S.run.stage="wake";save();const tt=times(),left=S.me.maxSnooze-S.run.snoozes;
+ ringShell({kind:t("ring_kind_wake"),title:t("ring_title_wake"),sub:`${t("fajr_at",`<b>${hm(tt.fajr)}</b>`)}${S.run.snoozes?` · ${t("snoozed_n",S.run.snoozes)}`:""}`,icon:I.sun,
+  acts:`<button class="btn go hold" id="awake"><div class="fill" id="fill"></div><span>${t("hold_awake")}</span></button>
+   <button class="btn soft" id="snooze" ${left<=0?"disabled":""}>${left>0?t("snooze_left",S.me.snoozeMin,left):t("no_snooze")}</button>`});
+ startSound();
+ const btn=$("#awake"),fill=$("#fill");let hold=null,start=0;
+ const begin=e=>{e.preventDefault();start=performance.now();const step=()=>{const p=Math.min(1,(performance.now()-start)/1200);fill.style.transform=`scaleX(${p})`;if(p>=1){finishWake();return}hold=requestAnimationFrame(step)};hold=requestAnimationFrame(step)};
+ const end=()=>{cancelAnimationFrame(hold);fill.style.transform="scaleX(0)"};
+ btn.addEventListener("pointerdown",begin);["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,end));
+ btn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")finishWake()});
+ $("#snooze").onclick=()=>doSnooze(false);
+ runTimer(30,n=>left>0?t("noans_snooze",n):t("noans_miss",n),()=>left>0?doSnooze(true):missWake());
+}
+function doSnooze(auto){stopAll();S.run.snoozes++;save();render();toast((auto?t("noanswer"):"")+t("snoozed_toast",S.me.snoozeMin));snoozeTimer=setTimeout(openWakeRing,5000)}
+function finishWake(){stopAll();S.run.wake=S.run.snoozes?"snoozed":"ontime";S.run.stage="class";save();render();toast(t("wake_ok"))}
+function missWake(){stopAll();S.run.wake="missed";S.run.stage="class";save();render();toast(t("wake_missed"))}
+
+/* Process 2: class ring */
+function openClassRing(){
+ const tt=times();
+ ringShell({kind:t("ring_kind_class"),title:S.cls.title,sub:t("starts_at",`<b>${hm(tt.cls)}</b>`,S.cls.window),icon:I.video,
+  acts:`<a class="btn go" id="join" href="${esc(S.cls.link)}" target="_blank" rel="noopener">${I.video} ${t("join")}</a>
+   <button class="btn no" id="decline">${t("cant_join")}</button>`});
+ startSound();
+ $("#join").addEventListener("click",()=>classResult("present"));
+ $("#decline").onclick=()=>classResult("absent");
+ runTimer(30,n=>t("window_closes",n),()=>classResult("absent"));
+}
+function classResult(v){stopAll();S.run.cls=v;save();showProcessing()}
+
+/* Process 3: results */
+function showProcessing(){
+ const steps=[t("s_db"),t("s_pct"),t("s_marks")];
+ overlay.innerHTML=`<div class="ring" style="justify-content:center;gap:28px">${ARCH}
+  <div class="stack" style="align-items:center"><span class="kind">${t("p3")}</span><div class="t">${S.run.cls==="present"?t("joined_title"):t("missed_title")}</div>
+  ${pill(...clsL(S.run.cls))}</div>
+  <div class="card steps" style="width:100%;text-align:left">${steps.map((s,i)=>`<div class="stepi" id="ps${i}"><span class="ic">${I.check}</span><span>${s}</span></div>`).join("")}</div></div>`;
+ phone.classList.toggle("fixedring",window.matchMedia("(max-width:639px)").matches);
+ steps.forEach((_,i)=>setTimeout(()=>{const e=$("#ps"+i);e&&e.classList.add("done")},500+i*600));
+ setTimeout(()=>{S.run.stage="done";save();overlay.innerHTML="";render();toast(t("report_updated"))},500+steps.length*600+500);
+}
+
+/* ---------- date range (admin) ---------- */
+function setPreset(p){const today=dkey();S.range.preset=p;
+ if(p==="today")Object.assign(S.range,{from:today,to:today});
+ if(p==="7")Object.assign(S.range,{from:addDays(today,-6),to:today});
+ if(p==="30")Object.assign(S.range,{from:addDays(today,-29),to:today});}
+function rangeBar(){const R=S.range,today=dkey();
+ return`<div class="card range"><span class="flabel">${t("period")}</span>
+  <div class="chips" id="presets">${[["today",t("r_today")],["7",t("r_7")],["30",t("r_30")],["custom",t("r_custom")]].map(([k,l])=>`<button class="chip" data-p="${k}" aria-pressed="${R.preset===k}">${l}</button>`).join("")}</div>
+  <div class="dates"><div class="field"><label for="dfrom">${t("from")}</label><input type="date" id="dfrom" class="input" value="${R.from}" max="${today}"></div>
+  <div class="field"><label for="dto">${t("to")}</label><input type="date" id="dto" class="input" value="${R.to}" max="${today}"></div></div></div>`}
+function wireRange(){
+ screen.querySelectorAll("#presets .chip").forEach(b=>b.onclick=()=>{if(b.dataset.p==="custom"){S.range.preset="custom";save();render();$("#dfrom").focus();return}setPreset(b.dataset.p);save();render()});
+ const ch=()=>{const f=$("#dfrom").value,to=$("#dto").value;if(!f||!to)return;if(f>to){toast(t("bad_range"));return}Object.assign(S.range,{from:f,to,preset:"custom"});save();render()};
+ $("#dfrom").addEventListener("change",ch);$("#dto").addEventListener("change",ch);
+}
+
+/* ---------- REPORT ---------- */
+function renderReport(name,histAll,opt){
+ const hist=opt.mine?histAll:histAll.filter(inRange);
+ const s=summary(hist),strip=hist.slice(-14),hasEx=opt.mine&&S.myHistory.some(h=>h.example);
+ screen.innerHTML=`
+  ${opt.back?`<button class="btn ghost" id="back" style="align-self:flex-start;padding-left:0">${I.back} ${t("back")}</button>`:""}
+  ${hd("h1",esc(name),t("tip_report"),t("report"))}
+  ${opt.back?rangeBar():""}
+  ${hasEx?`<p class="note">${t("ex_note")}</p>`:""}
+  <div class="stats">
+   <div class="stat"><span class="small muted">${t("att")}</span><span class="v">${s.att}%</span><span class="small muted">${t("of_days",s.pres,s.days)}</span><div class="meter"><i style="width:${s.att}%"></i></div></div>
+   <div class="stat"><span class="small muted">${t("wokefajr")}</span><span class="v">${s.wakePct}%</span><span class="small muted">${t("of_days",s.woke,s.days)}</span><div class="meter"><i style="width:${s.wakePct}%"></i></div></div>
+   <div class="stat"><span class="small muted">${t("total_marks")}</span><span class="v">${s.marks}<small>/${s.max}</small></span><span class="small muted">${t("of_possible",s.pct)}</span></div>
+   <div class="stat"><span class="small muted">${t("grade")}</span><span class="v" style="color:var(--gold)">${s.grade}</span><span class="small muted">A ≥ ${S.rules.gradeA}% · B ≥ ${S.rules.gradeB}%</span></div>
+  </div>
+  ${strip.length?`<div class="card"><h2>${t("daystrip")}</h2>
+   <div class="days">${Array.from({length:14},(_,i)=>{const h=strip[i-(14-strip.length)];if(!h)return`<div class="day"><div class="sq"></div><div class="sq"></div><span class="d">·</span></div>`;
+    return`<div class="day" title="${fmtDate(h.date)}"><div class="sq ${wakeL(h.wake)[1]}"></div><div class="sq ${clsL(h.cls)[1]}"></div><span class="d">${+h.date.slice(8)}</span></div>`}).join("")}</div>
+   <div class="legend"><span>${t("legend_top")}</span><span>${t("legend_bottom")}</span><span><i style="background:var(--ok)"></i>${t("good")}</span><span><i style="background:var(--warn)"></i>${t("snoozed")}</span><span><i style="background:var(--bad)"></i>${t("missed")}</span></div>
+  </div>`:""}
+  <div class="card"><h2>${t("daily_log")}</h2><div style="overflow-x:auto">
+   <table class="hist"><thead><tr><th>${t("date")}</th><th>${t("wakeup")}</th><th>${t("class")}</th><th>${t("marks")}</th></tr></thead><tbody>
+   ${hist.slice().reverse().map(h=>`<tr><td>${fmtDate(h.date)}${h.example?` <span class="tag">${t("ex")}</span>`:""}</td><td>${pill(...wakeL(h.wake))}</td><td>${pill(...clsL(h.cls))}</td><td>${dayMarks(h)}/${maxDay()}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">${t("no_days")}</td></tr>`}
+   </tbody></table></div></div>
+  ${hasEx?`<button class="btn ghost block" id="clearEx">${t("remove_ex")}</button>`:""}
+ `;
+ if(opt.back){$("#back").onclick=opt.back;wireRange()}
+ const ce=$("#clearEx");if(ce)ce.onclick=()=>{S.myHistory=S.myHistory.filter(h=>!h.example);save();render()};
+}
+
+/* ---------- ADMIN ---------- */
+function allMembers(){
+ return[{id:"me",name:(S.me.name||"—")+" ("+t("you")+")",hist:myFullHistory(),isMe:true},...S.members.map(s=>({...s,example:true}))]}
+function renderCommunity(){
+ const list=allMembers().map(s=>({...s,sm:summary(s.hist.filter(inRange))}));
+ const md=list.reduce((a,s)=>a+s.sm.days,0),pres=list.reduce((a,s)=>a+s.sm.pres,0),woke=list.reduce((a,s)=>a+s.sm.woke,0);
+ const withDays=list.filter(s=>s.sm.days),avg=withDays.length?Math.round(withDays.reduce((a,s)=>a+s.sm.att,0)/withDays.length):0;
+ screen.innerHTML=`
+  ${hd("h1",t("community"),t("tip_community"),t("members_n",list.length))}
+  ${rangeBar()}
+  <div class="stats">
+   <div class="stat"><span class="small muted">${t("present_days")}</span><span class="v">${pres}<small>/${md}</small></span></div>
+   <div class="stat"><span class="small muted">${t("wokefajr")}</span><span class="v">${woke}<small>/${md}</small></span></div>
+   <div class="stat" style="grid-column:1/-1"><span class="small muted">${t("avg_att")}</span><span class="v">${avg}%</span><div class="meter"><i style="width:${avg}%"></i></div></div>
+  </div>
+  <div class="card"><div class="list">${list.slice().sort((a,b)=>b.sm.pct-a.sm.pct).map(s=>`
+   <button class="li" data-id="${s.id}"><span class="avatar">${initials(s.name)}</span>
+    <span class="grow"><span class="name">${esc(s.name)}</span>
+     <span class="mini"><span>${t("att")} <b>${s.sm.att}%</b></span><span>${t("wakeup")} <b>${s.sm.wakePct}%</b></span>${s.example?`<span class="tag">${t("example")}</span>`:""}</span></span>
+    <span class="stack" style="align-items:flex-end;gap:0"><b class="num" style="font-size:20px;color:var(--gold)">${s.sm.grade}</b><span class="small muted">${s.sm.marks}/${s.sm.max}</span></span></button>`).join("")}</div></div>`;
+ wireRange();
+ screen.querySelectorAll(".li").forEach(b=>b.onclick=()=>{S.adminView=b.dataset.id;save();render()});
+}
+function renderMemberDetail(id){const s=allMembers().find(x=>x.id===id);if(!s){S.adminView=null;return render()}
+ renderReport(s.name,s.hist,{back:()=>{S.adminView=null;save();render()}})}
+function renderClassAdmin(){
+ const c=S.cls;
+ screen.innerHTML=`
+  ${hd("h1",t("class_schedule"),t("tip_class"),t("p2"))}
+  <div class="card">
+   <div class="field"><label for="ct">${t("class_name")}</label><input id="ct" class="input" value="${esc(c.title)}"></div>
+   <div class="field"><span class="flabel">${t("class_time")}</span>
+    <div class="chips"><button class="chip" id="mAfter" aria-pressed="${c.mode==="after"}">${t("after_mode")}</button><button class="chip" id="mFixed" aria-pressed="${c.mode==="fixed"}">${t("fixed_mode")}</button></div></div>
+   <div class="grid2">
+    <div class="field" ${c.mode==="after"?"":"hidden"} id="fAfter"><label for="ca">${t("min_after")}</label><input id="ca" class="input" type="number" min="0" value="${c.after}"></div>
+    <div class="field" ${c.mode==="fixed"?"":"hidden"} id="fFixed"><label for="cf">${t("time")}</label><input id="cf" class="input" type="time" value="${c.fixed}"></div>
+    <div class="field"><label for="cw">${t("join_window")}</label><select id="cw" class="input">${[5,10,15,20].map(v=>`<option ${v===c.window?"selected":""} value="${v}">${v} ${t("min")}</option>`).join("")}</select></div>
+   </div>
+   <div class="field"><label for="cl">${t("link")}</label><input id="cl" class="input" inputmode="url" value="${esc(c.link)}"></div>
+   <p class="note" id="cprev"></p>
+  </div>
+  <button class="btn primary block" id="saveCls">${t("save")}</button>`;
+ let mode=c.mode;
+ const prev=()=>{const place=S.me.place||{n:"Riyadh",country:"Saudi Arabia",lat:24.7136,lng:46.6753,tz:3};const old=S.cls;S.cls={...old,mode,after:+$("#ca").value||0,fixed:$("#cf").value||"05:45"};const tt=times(place);S.cls=old;
+  $("#cprev").textContent=t("class_prev",placeName(place),hm(tt.cls),hm(tt.fajr))};
+ prev();
+ const setMode=v=>{mode=v;$("#mAfter").setAttribute("aria-pressed",v==="after");$("#mFixed").setAttribute("aria-pressed",v==="fixed");$("#fAfter").hidden=v!=="after";$("#fFixed").hidden=v!=="fixed";prev()};
+ $("#mAfter").onclick=()=>setMode("after");$("#mFixed").onclick=()=>setMode("fixed");
+ ["#ca","#cf"].forEach(s=>$(s).addEventListener("input",prev));
+ $("#saveCls").onclick=()=>{const link=$("#cl").value.trim();if(!/^https:\/\//.test(link)){toast(t("bad_link"));return}
+  Object.assign(S.cls,{title:$("#ct").value.trim()||"Class",mode,after:+$("#ca").value||0,fixed:$("#cf").value||"05:45",window:+$("#cw").value,link});save();toast(t("class_saved"))};
+}
+function renderRules(){
+ const R=S.rules;const f=(id,l,v)=>`<div class="field"><label for="${id}">${l}</label><input id="${id}" class="input" type="number" min="0" max="100" value="${v}"></div>`;
+ screen.innerHTML=`
+  ${hd("h1",t("marks_title"),t("tip_marks"),t("p3"))}
+  <div class="card"><h2>${t("wakeup")}</h2><div class="grid3">${f("r1",t("ontime"),R.wakeOnTime)}${f("r2",t("after_snooze"),R.wakeSnoozed)}${f("r3",t("missed"),R.wakeMissed)}</div></div>
+  <div class="card"><h2>${t("class")}</h2><div class="grid2">${f("r4",t("present"),R.present)}${f("r5",t("absent"),R.absent)}</div></div>
+  <div class="card">${hd("h2",t("grade_bounds"),t("tip_grade"))}<div class="grid3">${f("g1",t("a_from"),R.gradeA)}${f("g2",t("b_from"),R.gradeB)}${f("g3",t("c_from"),R.gradeC)}</div></div>
+  <p class="note" id="rprev"></p>
+  <button class="btn primary block" id="saveRules">${t("save")}</button>`;
+ const read=()=>({wakeOnTime:+$("#r1").value,wakeSnoozed:+$("#r2").value,wakeMissed:+$("#r3").value,present:+$("#r4").value,absent:+$("#r5").value,gradeA:+$("#g1").value,gradeB:+$("#g2").value,gradeC:+$("#g3").value});
+ const prev=()=>{const r=read();$("#rprev").textContent=t("best_day",r.wakeOnTime+r.present,r.wakeSnoozed+r.absent)};
+ prev();screen.querySelectorAll("input").forEach(i=>i.addEventListener("input",prev));
+ $("#saveRules").onclick=()=>{S.rules=read();save();toast(t("rules_saved"))};
+}
+
+render();
+})();
+</script>
