@@ -1,0 +1,10 @@
+# Signing keys and secrets: never commit
+*.jks
+*.keystore
+key.properties
+fajarMov-secrets/
+service-account*.json
+.env*
+
+# Build output
+dist/
