@@ -132,6 +132,31 @@ html[lang="ta"] .brandhero .tag{letter-spacing:.04em;text-transform:none;font-si
 .locres{display:flex;align-items:center;gap:8px;font-size:13px}
 .locres.ok{color:var(--ok)} .locres.bad{color:var(--bad)}
 .locres svg{width:16px;height:16px;flex:none}
+.phonerow{display:grid;grid-template-columns:112px 1fr;gap:8px}
+.wiztop{display:flex;align-items:center;gap:10px}
+.wizbar{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.wizbar i{height:5px;border-radius:5px;background:var(--line)}
+.wizbar i.on{background:var(--gold)}
+.wizcount{font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
+.wiznav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:auto}
+.wiznav.solo{grid-template-columns:1fr}
+.recap{display:flex;flex-direction:column}
+.recap .r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.recap .r:first-child{border-top:0}
+.recap .k{font-size:12px;color:var(--muted);width:92px;flex:none}
+.recap .v{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.linkbtn{border:0;background:none;color:var(--gold);font-weight:600;font-size:13px;padding:4px}
+.spin{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:var(--gold-hi);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.banner{background:var(--gold-soft);border:1px solid rgba(245,184,46,.35);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.banner.bad{background:var(--bad-soft);border-color:rgba(240,120,112,.4)}
+.banner svg{width:18px;height:18px;color:var(--gold);flex:none}
+.banner.bad svg{color:var(--bad)}
+.nav button{position:relative}
+.badge{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:var(--bad);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.btn.lg{padding:14px;font-size:15.5px;background:var(--surface)}
+.code{font-family:"Montserrat",sans-serif;font-weight:800;color:var(--gold);font-size:18px;letter-spacing:.05em}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -161,7 +186,7 @@ html[lang="ta"] .brandhero .tag{letter-spacing:.04em;text-transform:none;font-si
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font-weight:800;font-family:"Montserrat",sans-serif;flex:none;font-size:13px}
 .li .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .li .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}
+.mini{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted)}
 .mini b{color:var(--ink);font-variant-numeric:tabular-nums}
 .tag{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);padding:1px 6px;border-radius:6px}
 
@@ -260,6 +285,11 @@ const I={
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ userok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 11l2 2 4-4"/></svg>',
+ google:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><text x="12" y="16.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#4285F4">G</text></svg>',
+ apple:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8A4.6 4.6 0 0 0 4.5 9.6c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4s1.7-.8 3.1-.8 1.9.8 3.1.8 2.1-1.2 2.8-2.4a10 10 0 0 0 1.3-2.6s-2.6-1-2.6-4zM14.2 5.4c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.6 2.8-1.3z"/></svg>',
  gps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>'
 };
 const ARCH='<svg class="arch" aria-hidden="true"><use href="#arch"/></svg>';
@@ -314,7 +344,35 @@ en:{
  class_prev:(c,x,f)=>`In ${c}, today's class call is at ${x} (Fajr ${f}).`,bad_link:"Enter a meeting link that starts with https://",class_saved:"Class schedule saved",
  marks_title:"Marks and grades",tip_marks:"How each day is scored. Changes recalculate every report.",wakeup:"Wake-up",ontime:"On time",after_snooze:"After snooze",
  grade_bounds:"Grade boundaries",a_from:"A from %",b_from:"B from %",c_from:"C from %",tip_grade:"Percent of possible marks in the period. Below C is D.",
- best_day:(a,b)=>`Best day = ${a} marks. Snoozed and absent = ${b}.`,rules_saved:"Marking rules saved",info:"More info"
+ best_day:(a,b)=>`Best day = ${a} marks. Snoozed and absent = ${b}.`,rules_saved:"Marking rules saved",info:"More info",
+ next:"Next",back_btn:"Back",q_name:"What's your name?",q_phone:"Your WhatsApp number",
+ tip_phone:"Your primary WhatsApp number. Admins use it to reach you, and it keeps your profile linked if you change phones.",
+ country_code:"Code",number:"Number",phone_ph:"e.g. 9876543210",bad_phone:"Enter a valid WhatsApp number",whatsapp:"WhatsApp",
+ q_location:"Where are you?",q_wake:"Fajr wake-up call",q_meet:"Meeting reminder",
+ tip_meet:"Rings before the daily meeting so you join on time. The meeting is at 6:00 AM India time (IST) unless the admin changes it.",
+ on:"On",off:"Off",meeting_at:"Meeting time",your_time:"your time",ring_before_meet:"Ring me before the meeting",at_start:"At start",
+ reminder_off_note:"No reminder call. You can still join from the Today screen.",
+ q_summary:"Your day at a glance",meeting:"Meeting",reminder:"Reminder",edit:"Edit",profile:"Profile",
+ saving_profile:"Creating your profile…",profile_saved:"Profile saved. You won't need to enter it again after an update or on a new phone.",
+ cloud_note:"Prototype: saved on this phone only. The real app saves your profile to Firebase.",
+ join_meeting:"Join meeting",reminder_off:"Reminder off",
+ login_title:"Sign in",tip_login:"Use your Google or Apple account. It keeps your profile safe if you change phones.",
+ google:"Continue with Google",apple:"Continue with Apple",login_note:"Prototype: no real sign-in. Type any email. The super admin's email opens the admin tools.",signing_in:"Signing in…",signed_as:e=>`Signed in as ${e}`,
+ ref_code:"Referral code (optional)",ref_ph:"e.g. ABDUL-7K2",tip_ref:"With a code you're approved straight away and join your referrer's group. Without one, an admin approves you first.",
+ ref_ok:n=>`Referred by ${n}`,ref_bad:"Code not found. Check it or leave it empty.",referred_by:"Referred by",none:"None",invited:"Invited",chain:"Chain",referrals:"Referrals",
+ pending_title:"Waiting for admin approval",pending_body:"Your alarms already work. You'll join a group and appear in community reports once an admin approves you.",
+ pending_hint:"Prototype: sign out in Settings, sign in as the super admin, and approve this account in Approvals.",blocked_title:"Your account is on hold",blocked_body:"Contact an admin on WhatsApp.",
+ group:"Group",invite_title:"Invite friends",tip_invite:"Share your link. Anyone who joins with your code is linked to you in the reports.",
+ your_code:"Your code",share_app:"Share app",copied:"Link copied",copy_fail:"Copy the link above",
+ share_text:c=>`Join The Fajr Movement. Rise • Pray • Lead • Serve. Use my code ${c}:`,
+ nav_approvals:"Approvals",approvals_title:"Pending members",tip_approvals:"New members wait here. Check who referred them, pick a group, then approve.",
+ approve:"Approve",reject:"Reject",approved:n=>`${n} approved`,rejected:n=>`${n} rejected`,no_pending:"No one is waiting.",
+ top_ref:"Top referrers",tip_topref:"Members who joined in this period, counted by who referred them.",joined:"Joined",no_ref_period:"No one joined through a referral in this period.",
+ acct_title:"Choose your account",email:"Email",email_ph:"name@gmail.com",bad_email:"Enter a valid email address",cont:"Continue",
+ auto_ok:n=>`Approved automatically. Referred by ${n}.`,sign_out:"Sign out",signed_out:"Signed out",
+ nav_roles:"Roles",roles_title:"Admin access",tip_roles:"Only a super admin can change roles. Admins manage their own group. Super admins manage everything, including marks and roles.",
+ r_member:"Member",r_admin:"Admin",r_super:"Super admin",role_saved:(n,r)=>`${n} is now ${r}`,
+ last_super:"You're the only super admin. Promote someone else first.",your_role:"Role",group_scope:g=>`Showing your group: ${g}`,account:"Account"
 },
 ta:{
  role_member:"உறுப்பினர்",role_admin:"நிர்வாகி",
@@ -364,12 +422,42 @@ ta:{
  class_prev:(c,x,f)=>`${c}-ல் இன்றைய வகுப்பு அழைப்பு ${x} (ஃபஜ்ர் ${f}).`,bad_link:"https:// என்று தொடங்கும் இணைப்பை உள்ளிடவும்",class_saved:"வகுப்பு அட்டவணை சேமிக்கப்பட்டது",
  marks_title:"மதிப்பெண் மற்றும் தரம்",tip_marks:"ஒவ்வொரு நாளும் எப்படி மதிப்பிடப்படுகிறது. மாற்றினால் அனைத்து அறிக்கைகளும் மீண்டும் கணக்கிடப்படும்.",wakeup:"எழுதல்",ontime:"நேரத்தில்",after_snooze:"ஸ்னூஸுக்குப் பின்",
  grade_bounds:"தர வரம்புகள்",a_from:"A (% முதல்)",b_from:"B (% முதல்)",c_from:"C (% முதல்)",tip_grade:"அந்தக் காலத்தின் மொத்த மதிப்பெண் சதவீதம். C-க்குக் கீழ் D.",
- best_day:(a,b)=>`சிறந்த நாள் = ${a} மதிப்பெண். ஸ்னூஸ் + வரவில்லை = ${b}.`,rules_saved:"மதிப்பெண் விதிகள் சேமிக்கப்பட்டன",info:"மேலும் தகவல்"
+ best_day:(a,b)=>`சிறந்த நாள் = ${a} மதிப்பெண். ஸ்னூஸ் + வரவில்லை = ${b}.`,rules_saved:"மதிப்பெண் விதிகள் சேமிக்கப்பட்டன",info:"மேலும் தகவல்",
+ next:"அடுத்து",back_btn:"பின்செல்",q_name:"உங்கள் பெயர் என்ன?",q_phone:"உங்கள் WhatsApp எண்",
+ tip_phone:"உங்கள் முதன்மை WhatsApp எண். நிர்வாகிகள் உங்களைத் தொடர்புகொள்ள இதைப் பயன்படுத்துவார்கள்; போன் மாற்றினாலும் உங்கள் சுயவிவரம் இதனுடன் இணைந்திருக்கும்.",
+ country_code:"குறியீடு",number:"எண்",phone_ph:"எ.கா. 9876543210",bad_phone:"சரியான WhatsApp எண்ணை உள்ளிடவும்",whatsapp:"WhatsApp",
+ q_location:"நீங்கள் எங்கே இருக்கிறீர்கள்?",q_wake:"ஃபஜ்ர் எழுப்பும் அழைப்பு",q_meet:"கூட்ட நினைவூட்டல்",
+ tip_meet:"தினசரி கூட்டத்திற்கு முன் ஒலிக்கும், நேரத்தில் சேரலாம். நிர்வாகி மாற்றாவிட்டால் கூட்டம் இந்திய நேரம் (IST) காலை 6:00.",
+ on:"ஆன்",off:"ஆஃப்",meeting_at:"கூட்ட நேரம்",your_time:"உங்கள் நேரம்",ring_before_meet:"கூட்டத்திற்கு எத்தனை நிமிடம் முன்",at_start:"தொடக்கத்தில்",
+ reminder_off_note:"நினைவூட்டல் அழைப்பு இல்லை. \"இன்று\" திரையிலிருந்து சேரலாம்.",
+ q_summary:"உங்கள் இன்றைய நேரங்கள்",meeting:"கூட்டம்",reminder:"நினைவூட்டல்",edit:"மாற்று",profile:"சுயவிவரம்",
+ saving_profile:"உங்கள் சுயவிவரம் உருவாக்கப்படுகிறது…",profile_saved:"சுயவிவரம் சேமிக்கப்பட்டது. புதுப்பித்த பின்போ புதிய போனிலோ மீண்டும் உள்ளிட வேண்டியதில்லை.",
+ cloud_note:"முன்மாதிரி: இந்த போனில் மட்டும் சேமிக்கப்படும். உண்மையான செயலி உங்கள் சுயவிவரத்தை Firebase-ல் சேமிக்கும்.",
+ join_meeting:"கூட்டத்தில் சேர்",reminder_off:"நினைவூட்டல் ஆஃப்",
+ login_title:"உள்நுழைக",tip_login:"உங்கள் Google அல்லது Apple கணக்கைப் பயன்படுத்தவும். போன் மாற்றினாலும் உங்கள் சுயவிவரம் பாதுகாப்பாக இருக்கும்.",
+ google:"Google மூலம் தொடரவும்",apple:"Apple மூலம் தொடரவும்",login_note:"முன்மாதிரி: உண்மையான உள்நுழைவு இல்லை. எந்த மின்னஞ்சலையும் உள்ளிடலாம். சூப்பர் நிர்வாகியின் மின்னஞ்சல் நிர்வாகக் கருவிகளைத் திறக்கும்.",signing_in:"உள்நுழைகிறது…",signed_as:e=>`${e} ஆக உள்நுழைந்துள்ளீர்கள்`,
+ ref_code:"பரிந்துரைக் குறியீடு (விருப்பம்)",ref_ph:"எ.கா. ABDUL-7K2",tip_ref:"குறியீடு இருந்தால் உடனே அங்கீகரிக்கப்பட்டு பரிந்துரைத்தவரின் குழுவில் சேர்வீர்கள். இல்லையெனில் முதலில் நிர்வாகி அங்கீகரிக்க வேண்டும்.",
+ ref_ok:n=>`பரிந்துரைத்தவர்: ${n}`,ref_bad:"குறியீடு கிடைக்கவில்லை. சரிபார்க்கவும் அல்லது காலியாக விடவும்.",referred_by:"பரிந்துரைத்தவர்",none:"இல்லை",invited:"அழைத்தவர்கள்",chain:"சங்கிலி",referrals:"பரிந்துரைகள்",
+ pending_title:"நிர்வாகி ஒப்புதலுக்காகக் காத்திருக்கிறது",pending_body:"உங்கள் அலாரங்கள் ஏற்கனவே வேலை செய்கின்றன. நிர்வாகி ஒப்புதல் அளித்ததும் ஒரு குழுவில் சேர்க்கப்பட்டு சமூக அறிக்கைகளில் இடம்பெறுவீர்கள்.",
+ pending_hint:"முன்மாதிரி: அமைப்புகளில் வெளியேறி, சூப்பர் நிர்வாகியாக உள்நுழைந்து \"ஒப்புதல்கள்\"-ல் இந்தக் கணக்கை அங்கீகரிக்கவும்.",blocked_title:"உங்கள் கணக்கு நிறுத்தி வைக்கப்பட்டுள்ளது",blocked_body:"WhatsApp-ல் நிர்வாகியைத் தொடர்புகொள்ளவும்.",
+ group:"குழு",invite_title:"நண்பர்களை அழையுங்கள்",tip_invite:"உங்கள் இணைப்பைப் பகிருங்கள். உங்கள் குறியீட்டுடன் சேருபவர்கள் அறிக்கைகளில் உங்களுடன் இணைக்கப்படுவார்கள்.",
+ your_code:"உங்கள் குறியீடு",share_app:"செயலியைப் பகிர்",copied:"இணைப்பு நகலெடுக்கப்பட்டது",copy_fail:"மேலே உள்ள இணைப்பை நகலெடுக்கவும்",
+ share_text:c=>`ஃபஜ்ர் இயக்கத்தில் சேருங்கள். எழு • தொழு • வழிநடத்து • சேவை செய். என் குறியீடு ${c}:`,
+ nav_approvals:"ஒப்புதல்கள்",approvals_title:"காத்திருக்கும் உறுப்பினர்கள்",tip_approvals:"புதிய உறுப்பினர்கள் இங்கே காத்திருப்பார்கள். பரிந்துரைத்தவரைச் சரிபார்த்து, குழுவைத் தேர்ந்தெடுத்து ஒப்புதல் அளிக்கவும்.",
+ approve:"ஒப்புதல்",reject:"நிராகரி",approved:n=>`${n} அங்கீகரிக்கப்பட்டார்`,rejected:n=>`${n} நிராகரிக்கப்பட்டார்`,no_pending:"யாரும் காத்திருக்கவில்லை.",
+ top_ref:"சிறந்த பரிந்துரையாளர்கள்",tip_topref:"இந்தக் காலத்தில் சேர்ந்த உறுப்பினர்கள், பரிந்துரைத்தவர் வாரியாக.",joined:"சேர்ந்தது",no_ref_period:"இந்தக் காலத்தில் பரிந்துரை மூலம் யாரும் சேரவில்லை.",
+ acct_title:"உங்கள் கணக்கைத் தேர்ந்தெடுக்கவும்",email:"மின்னஞ்சல்",email_ph:"name@gmail.com",bad_email:"சரியான மின்னஞ்சலை உள்ளிடவும்",cont:"தொடரவும்",
+ auto_ok:n=>`தானாக அங்கீகரிக்கப்பட்டது. பரிந்துரைத்தவர்: ${n}.`,sign_out:"வெளியேறு",signed_out:"வெளியேறினீர்கள்",
+ nav_roles:"பங்குகள்",roles_title:"நிர்வாக அணுகல்",tip_roles:"சூப்பர் நிர்வாகி மட்டுமே பங்குகளை மாற்ற முடியும். நிர்வாகிகள் தங்கள் குழுவை நிர்வகிப்பார்கள். சூப்பர் நிர்வாகிகள் மதிப்பெண், பங்குகள் உட்பட அனைத்தையும் நிர்வகிப்பார்கள்.",
+ r_member:"உறுப்பினர்",r_admin:"நிர்வாகி",r_super:"சூப்பர் நிர்வாகி",role_saved:(n,r)=>`${n} இப்போது ${r}`,
+ last_super:"நீங்கள் மட்டுமே சூப்பர் நிர்வாகி. முதலில் வேறொருவரை உயர்த்தவும்.",your_role:"பங்கு",group_scope:g=>`உங்கள் குழு மட்டும்: ${g}`,account:"கணக்கு"
 }};
 function t(k,...a){const v=(D[S.lang]&&D[S.lang][k]!==undefined)?D[S.lang][k]:D.en[k];return typeof v==="function"?v(...a):v}
 
 /* ---------- storage (best effort) ---------- */
-const KEY="fajr-movement-proto-v2";
+const KEY="fajr-movement-proto-v6";
+const CC=[["+91","India"],["+966","Saudi Arabia"],["+94","Sri Lanka"],["+971","UAE"],["+974","Qatar"],["+965","Kuwait"],["+968","Oman"],["+973","Bahrain"],["+60","Malaysia"],["+65","Singapore"]];
+const IST=5.5;
 function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
@@ -432,35 +520,49 @@ function sampleHistory(seed,skill,days,includeToday){const r=seeded(seed),out=[]
  for(let i=days;i>=(includeToday?0:1);i--){const x=r(),y=r();
   const wake=x<skill?"ontime":x<skill+.15?"snoozed":"missed";const cls=(wake==="missed"?y<.35:y<skill+.1)?"present":"absent";
   out.push({date:addDays(today,-i),wake,snoozes:wake==="snoozed"?1:0,cls})}return out}
+function newProfile(){return{name:"",phone:{cc:"+91",num:""},place:null,offset:10,snoozeMin:5,maxSnooze:2,reminder:{on:true,before:10},refCode:""}}
 function fresh(){return{
- lang:"en",role:"member",tab:"today",setupDone:false,
- me:{name:"",place:null,offset:10,snoozeMin:5,maxSnooze:2},
- cls:{title:"Morning Quran Class",mode:"after",after:30,fixed:"05:45",link:"https://meet.google.com/",window:10},
+ lang:"en",role:"member",tab:"today",auth:null,accounts:{},roles:{},pendingRef:null,
+ cls:{title:"Morning Quran Class",mode:"fixed",after:30,fixed:"06:00",link:"https://meet.google.com/",window:10},
  rules:{...RULES_DEFAULT},
- run:{stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()},
- myHistory:sampleHistory(7,.6,20,false).map(h=>({...h,example:true})),
  members:[
-  {id:"m1",name:"Abdullah Rahman",hist:sampleHistory(11,.8,45,true)},
-  {id:"m2",name:"Bilal Hassan",hist:sampleHistory(23,.55,45,true)},
-  {id:"m3",name:"Faizal Ahamed",hist:sampleHistory(37,.9,45,true)},
-  {id:"m4",name:"Hamza Yusuf",hist:sampleHistory(41,.35,45,true)},
-  {id:"m5",name:"Imran Sheriff",hist:sampleHistory(53,.7,45,true)},
-  {id:"m6",name:"Mohamed Irfan",hist:sampleHistory(67,.62,45,true)}
+  {id:"m1",name:"Abdullah Rahman",email:"abdullah@example.com",code:"ABDUL-7K2",ref:"m3",groupId:"g1",joined:addDays(dkey(),-50),hist:sampleHistory(11,.8,45,true)},
+  {id:"m2",name:"Bilal Hassan",email:"bilal@example.com",code:"BILAL-9TD",ref:"m1",groupId:"g1",joined:addDays(dkey(),-20),hist:sampleHistory(23,.55,45,true)},
+  {id:"m3",name:"Faizal Ahamed",email:"faizal@example.com",code:"FAIZA-3QX",ref:null,groupId:"g1",joined:addDays(dkey(),-60),hist:sampleHistory(37,.9,45,true)},
+  {id:"m4",name:"Hamza Yusuf",email:"hamza@example.com",code:"HAMZA-4MP",ref:"m3",groupId:"g1",joined:addDays(dkey(),-40),hist:sampleHistory(41,.35,45,true)},
+  {id:"m5",name:"Imran Sheriff",email:"imran@example.com",code:"IMRAN-2WC",ref:"m1",groupId:"g1",joined:addDays(dkey(),-5),hist:sampleHistory(53,.7,45,true)},
+  {id:"m6",name:"Mohamed Irfan",email:"irfan@example.com",code:"MOHAM-8RJ",ref:"m4",groupId:"g1",joined:addDays(dkey(),-3),hist:sampleHistory(67,.62,45,true)}
  ],
+ groups:[{id:"g1",name:"TAMILNADU_MALE"}],
+ pending:[{id:"p1",name:"Yaseen Ali",email:"yaseen@example.com",code:"YASEE-5HN",ref:"m2",joined:dkey()},{id:"p2",name:"Riyaz Khan",email:"riyaz@example.com",code:"RIYAZ-6PB",ref:null,joined:addDays(dkey(),-1)}],
  range:{preset:"7",from:addDays(dkey(),-6),to:dkey()},
  adminView:null
 }}
 let S=load()||fresh();
-if(S.run.date!==dkey())S.run={stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()};
+/* each signed-in email has its own profile; S.me / S.run / … point at the current account */
+const GUEST={me:newProfile(),run:{stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()},myHistory:[],setupDone:false,wizStep:0,draft:null};
+function newAccount(email){return{email,me:newProfile(),run:{stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()},
+ myHistory:sampleHistory(7+email.length,.6,20,false).map(h=>({...h,example:true})),setupDone:false,wizStep:0,draft:null}}
+function cur(){return(S.auth&&S.accounts[S.auth.email])||GUEST}
+function bindAccount(){["me","run","myHistory","setupDone","wizStep","draft"].forEach(k=>Object.defineProperty(S,k,{get:()=>cur()[k],set:v=>{cur()[k]=v},enumerable:false,configurable:true}));
+ Object.values(S.accounts).forEach(a=>{if(a.run.date!==dkey())a.run={stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()}})}
+bindAccount();
+function myRole(){return S.auth?(S.roles[S.auth.email]||"member"):"member"}
+function isAdmin(){return myRole()!=="member"}
+function adminTabs(){const all=[["community",t("nav_community"),I.users],["approvals",t("nav_approvals"),I.userok],["class",t("nav_class"),I.book],["rules",t("nav_marks"),I.award],["roles",t("nav_roles"),I.gear]];
+ return myRole()==="superadmin"?all:all.slice(0,3)}
 document.documentElement.lang=S.lang;
 
-function times(place){
- const p0=place||S.me.place;if(!p0)return{fajr:NaN,sunrise:NaN,wake:NaN,cls:NaN};
+/* meeting time: fixed times are set by the admin in IST and converted to the member's local time */
+function times(me,place){
+ me=me||S.me;const p0=place||me.place;if(!p0)return{fajr:NaN,sunrise:NaN,wake:NaN,cls:NaN,remind:NaN,remindOn:false};
  const p=prayerTimes(new Date(),p0.lat,p0.lng,p0.tz,COUNTRY[p0.country]||18);
- const wake=p.fajr-S.me.offset/60;
- const cls=S.cls.mode==="after"?p.fajr+S.cls.after/60:toMin(S.cls.fixed)/60;
- return{fajr:p.fajr,sunrise:p.sunrise,wake,cls};
+ const wake=p.fajr-me.offset/60;
+ const cls=S.cls.mode==="after"?p.fajr+S.cls.after/60:fixH(toMin(S.cls.fixed)/60-IST+p0.tz);
+ const on=!!(me.reminder&&me.reminder.on);
+ return{fajr:p.fajr,sunrise:p.sunrise,wake,cls,remind:on?cls-me.reminder.before/60:NaN,remindOn:on};
 }
+function meetingText(tt){return S.cls.mode==="after"?`${t("after_fajr",S.cls.after)} · ${hm(tt.cls)}`:`${S.cls.fixed} IST · ${hm(tt.cls)} ${t("your_time")}`}
 function placeName(p){if(!p)return"";if(p.gps){const c=CITIES.find(x=>x.n===p.near);return t("near",c?(S.lang==="ta"?c.ta:c.n):p.near)}const c=CITIES.find(x=>x.n===p.n);return c?cityLabel(c):p.n}
 function dayMarks(h){const R=S.rules;return(h.wake==="ontime"?R.wakeOnTime:h.wake==="snoozed"?R.wakeSnoozed:R.wakeMissed)+(h.cls==="present"?R.present:R.absent)}
 function maxDay(){return S.rules.wakeOnTime+S.rules.present}
@@ -493,87 +595,167 @@ $("#roleAdmin").onclick=()=>{S.role="admin";S.tab="community";S.adminView=null;s
 function renderNav(){
  if(S.role==="member"&&!S.setupDone){nav.hidden=true;return}
  nav.hidden=false;
- const tabs=S.role==="member"?[["today",t("nav_today"),I.alarm],["report",t("nav_report"),I.chart],["settings",t("nav_settings"),I.gear]]:[["community",t("nav_community"),I.users],["class",t("nav_class"),I.book],["rules",t("nav_marks"),I.award]];
- nav.innerHTML=tabs.map(([k,l,ic])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${ic}${l}</button>`).join("");
+ const tabs=S.role==="member"?[["today",t("nav_today"),I.alarm],["report",t("nav_report"),I.chart],["settings",t("nav_settings"),I.gear]]:adminTabs();
+ const pc=pendingList().length;nav.innerHTML=tabs.map(([k,l,ic])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${ic}${l}${k==="approvals"&&pc?`<span class="badge">${pc}</span>`:""}</button>`).join("");
  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.adminView=null;save();render()});
 }
 function render(){
  document.documentElement.lang=S.lang;tipN=0;
  $("#roleMember").textContent=t("role_member");$("#roleAdmin").textContent=t("role_admin");
  $("#roleMember").setAttribute("aria-pressed",S.role==="member");$("#roleAdmin").setAttribute("aria-pressed",S.role==="admin");
+ if(S.role==="admin"&&!isAdmin()){S.role="member";S.tab="today"}
+ if(S.role==="admin"&&!adminTabs().some(x=>x[0]===S.tab))S.tab="community";
+ document.querySelector(".seg").hidden=!(S.auth&&S.setupDone&&isAdmin()); // only admins can switch views
  renderNav();
  if(S.role==="member"){
-  if(!S.setupDone)renderSetup(true);
-  else({today:renderToday,report:()=>renderReport(S.me.name,myFullHistory(),{mine:true}),settings:()=>renderSetup(false)})[S.tab]();
+  if(!S.auth)renderLogin();
+  else if(!S.setupDone)renderOnboarding();
+  else({today:renderToday,report:()=>renderReport(S.me.name,myFullHistory(),{mine:true,id:"me"}),settings:renderSettings})[S.tab]();
  }else{
   if(S.adminView)renderMemberDetail(S.adminView);
-  else({community:renderCommunity,class:renderClassAdmin,rules:renderRules})[S.tab]();
+  else({community:renderCommunity,approvals:renderApprovals,class:renderClassAdmin,rules:renderRules,roles:renderRoles})[S.tab]();
  }
  screen.scrollTop=0;
 }
 
-/* ---------- START: setup / settings ---------- */
-function renderSetup(first){
- const m=S.me;let place=m.place;
- screen.innerHTML=`
-  ${first?`<section class="hero brandhero">${ARCH}<div class="glow"></div>
-    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
-    <div class="w1">THE FAJR</div><div class="w2">MOVEMENT</div><div class="tag">${t("tagline")}</div></section>`:""}
-  ${hd("h1",first?t("setup_title"):t("settings_title"),t("tip_setup"))}
-  <div class="card">
-   <div class="field"><span class="flabel">${t("language")}</span>
-    <div class="chips" id="langs"><button class="chip" data-l="en" aria-pressed="${S.lang==="en"}">English</button><button class="chip" data-l="ta" aria-pressed="${S.lang==="ta"}">தமிழ்</button></div></div>
-   <div class="field"><label for="nm">${t("name")}</label><input id="nm" class="input" placeholder="${t("name_ph")}" value="${esc(m.name)}" autocomplete="given-name"></div>
-  </div>
-  <div class="card">
-   ${hd("h2",t("location"),t("tip_location"))}
-   <button class="btn block" id="gps">${I.gps} ${t("gps")}</button>
+/* ---------- START: registration (6 steps) and settings ---------- */
+const STEPS=["name","phone","location","wake","meet","summary"];
+const clone=o=>JSON.parse(JSON.stringify(o));
+function brandHero(){return`<section class="hero brandhero">${ARCH}<div class="glow"></div>
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg>
+  <div class="w1">THE FAJR</div><div class="w2">MOVEMENT</div><div class="tag">${t("tagline")}</div></section>`}
+function chipsHTML(id,vals,cur,lab){return`<div class="chips" id="${id}">${vals.map(v=>`<button class="chip" data-v="${v}" aria-pressed="${cur===v}">${lab(v)}</button>`).join("")}</div>`}
+function wireChips(id,fn){screen.querySelectorAll(`#${id} .chip`).forEach(b=>b.onclick=()=>{screen.querySelectorAll(`#${id} .chip`).forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.dataset.v)})}
+
+/* Each section renders into the wizard (one per page) or into Settings (all stacked). */
+const SEC={
+ name:{
+  html:(d,wiz)=>`${wiz?brandHero():""}${hd(wiz?"h1":"h2",wiz?t("q_name"):t("profile"))}
+   <div class="card"><div class="field"><span class="flabel">${t("language")}</span>
+    ${chipsHTML("langs",["en","ta"],S.lang,v=>v==="en"?"English":"தமிழ்")}</div>
+   <div class="field"><label for="nm">${t("name")}</label><input id="nm" class="input" placeholder="${t("name_ph")}" value="${esc(d.name)}" autocomplete="given-name"></div>${wiz&&S.auth?`<p class="small muted">${esc(t("signed_as",S.auth.email))}</p>`:""}</div>`,
+  wire:(d,rerender)=>{$("#nm").addEventListener("input",e=>d.name=e.target.value);wireChips("langs",v=>{d.name=$("#nm").value;S.lang=v;save();rerender()})},
+  valid:d=>{d.name=d.name.trim();if(!d.name){toast(t("enter_name"));$("#nm")&&$("#nm").focus();return false}return true}
+ },
+ phone:{
+  html:(d,wiz)=>`${hd(wiz?"h1":"h2",t("q_phone"),t("tip_phone"))}
+   <div class="card"><div class="phonerow">
+    <div class="field"><label for="cc">${t("country_code")}</label><select id="cc" class="input">${CC.map(([c,n])=>`<option value="${c}" ${c===d.phone.cc?"selected":""}>${c} ${n}</option>`).join("")}</select></div>
+    <div class="field"><label for="pn">${t("number")}</label><input id="pn" class="input" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="${t("phone_ph")}" value="${esc(d.phone.num)}"></div>
+   </div>${wiz?refField(d):""}</div>`,
+  wire:d=>{$("#cc").addEventListener("change",e=>d.phone.cc=e.target.value);$("#pn").addEventListener("input",e=>d.phone.num=e.target.value);wireRefField(d)},
+  valid:d=>{const n=d.phone.num.replace(/[\s-]/g,"");if(!/^\d{7,12}$/.test(n)){toast(t("bad_phone"));$("#pn")&&$("#pn").focus();return false}d.phone.num=n;
+   if($("#rc")&&(d.refCode||"").trim()&&!byCode(d.refCode)){toast(t("ref_bad"));$("#rc").focus();return false}return true}
+ },
+ location:{
+  html:(d,wiz)=>`${hd(wiz?"h1":"h2",wiz?t("q_location"):t("location"),t("tip_location"))}
+   <div class="card"><button class="btn block" id="gps">${I.gps} ${t("gps")}</button>
    <div class="or">${t("or_type")}</div>
-   <input id="city" class="input" list="citylist" placeholder="${t("city_ph")}" value="${place&&!place.gps?esc(placeName(place)):""}" autocomplete="off">
+   <input id="city" class="input" list="citylist" placeholder="${t("city_ph")}" value="${d.place&&!d.place.gps?esc(placeName(d.place)):""}" autocomplete="off">
    <datalist id="citylist">${CITIES.map(c=>`<option value="${esc(cityLabel(c))}"></option>`).join("")}</datalist>
-   <div class="locres" id="locres"></div>
-  </div>
-  <div class="card">
-   ${hd("h2",t("wake_title"),t("tip_wake"))}
-   <div class="field"><span class="flabel">${t("ring_before")}</span>
-    <div class="chips" id="offs">${[0,5,10,15,20,30].map(o=>`<button class="chip" data-o="${o}" aria-pressed="${m.offset===o}">${o?o+" "+t("min"):t("at_fajr")}</button>`).join("")}</div></div>
+   <div class="locres" id="locres"></div></div>`,
+  wire:(d,_r,onChange)=>{
+   const show=()=>{const r=$("#locres");
+    if(d.place){r.className="locres ok";r.innerHTML=I.pin+`<span>${esc(t("city_found",placeName(d.place)))}</span>`}
+    else if($("#city").value.trim().length>=3){r.className="locres bad";r.innerHTML=I.x+`<span>${t("city_none")}</span>`}
+    else{r.className="locres";r.innerHTML=""}};
+   show();
+   $("#city").addEventListener("input",()=>{const c=findCity($("#city").value);d.place=c?{n:c.n,country:c.country,lat:c.lat,lng:c.lng,tz:c.tz}:null;show();onChange&&onChange()});
+   $("#gps").onclick=()=>{const fail=()=>toast(t("gps_fail"));
+    try{if(!navigator.geolocation)return fail();
+     navigator.geolocation.getCurrentPosition(p=>{const lat=p.coords.latitude,lng=p.coords.longitude,nc=nearestCity(lat,lng);
+      d.place={gps:true,near:nc.n,country:nc.country,lat,lng,tz:-new Date().getTimezoneOffset()/60};$("#city").value="";show();onChange&&onChange();toast(t("gps_ok"))},fail,{timeout:6000})}catch(e){fail()}};
+  },
+  valid:d=>{if(!d.place){toast(t("enter_city"));$("#city")&&$("#city").focus();return false}return true}
+ },
+ wake:{
+  html:(d,wiz)=>`${hd(wiz?"h1":"h2",t("q_wake"),t("tip_wake"))}
+   <div class="card"><div class="field"><span class="flabel">${t("ring_before")}</span>
+    ${chipsHTML("offs",[0,5,10,15,20,30],d.offset,o=>o?o+" "+t("min"):t("at_fajr"))}</div>
    <div class="grid2">
-    <div class="field"><label for="sz">${t("snooze_len")}</label><select id="sz" class="input">${[3,5,10].map(v=>`<option ${v===m.snoozeMin?"selected":""} value="${v}">${v} ${t("min")}</option>`).join("")}</select></div>
-    <div class="field"><label for="ms">${t("snooze_n")}</label><select id="ms" class="input">${[0,1,2,3].map(v=>`<option ${v===m.maxSnooze?"selected":""} value="${v}">${v}</option>`).join("")}</select></div>
-   </div>
-  </div>
-  <div class="card" id="preview"></div>
-  <div class="card"><div class="row between"><h2>${t("class")}</h2><span class="tag">${t("set_by_admin")}</span></div>
-   <p class="small muted">${esc(S.cls.title)} · ${S.cls.mode==="after"?t("after_fajr",S.cls.after):t("daily_at",S.cls.fixed)} · ${t("join_within",S.cls.window)}</p></div>
-  <button class="btn primary block" id="saveSetup">${first?t("save_start"):t("save")}</button>
-  ${first?"":`<button class="btn ghost block" id="resetAll">${t("reset_all")}</button>`}
- `;
- function showRes(){const r=$("#locres");
-  if(place){r.className="locres ok";r.innerHTML=I.pin+`<span>${esc(t("city_found",placeName(place)))}</span>`}
-  else if($("#city").value.trim().length>=3){r.className="locres bad";r.innerHTML=I.x+`<span>${t("city_none")}</span>`}
-  else{r.className="locres";r.innerHTML=""}}
- function prev(){
-  const old=m.offset;const tt=times(place);
-  $("#preview").innerHTML=`<span class="eyebrow">${t("preview")}</span>
-   <div class="timecard"><div class="tbox"><span class="small muted">${t("fajr")}</span><span class="v">${hm(tt.fajr)}</span></div>
-   <div class="tbox hl"><span class="small muted">${t("wakecall")}</span><span class="v">${hm(tt.wake)}</span></div>
-   <div class="tbox"><span class="small muted">${t("classcall")}</span><span class="v">${hm(tt.cls)}</span></div>
-   <div class="tbox"><span class="small muted">${t("sunrise")}</span><span class="v">${hm(tt.sunrise)}</span></div></div>
-   ${place&&isNaN(tt.fajr)?`<p class="note">${t("highlat")}</p>`:""}`}
- showRes();prev();
- $("#city").addEventListener("input",()=>{const c=findCity($("#city").value);place=c?{n:c.n,country:c.country,lat:c.lat,lng:c.lng,tz:c.tz}:null;showRes();prev()});
- screen.querySelectorAll("#langs .chip").forEach(b=>b.onclick=()=>{m.name=$("#nm").value.trim();m.place=place;S.lang=b.dataset.l;save();render()});
- screen.querySelectorAll("#offs .chip").forEach(b=>b.onclick=()=>{m.offset=+b.dataset.o;screen.querySelectorAll("#offs .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));prev()});
- $("#gps").onclick=()=>{
-  const fail=()=>toast(t("gps_fail"));
-  try{if(!navigator.geolocation)return fail();
-   navigator.geolocation.getCurrentPosition(p=>{const lat=p.coords.latitude,lng=p.coords.longitude,nc=nearestCity(lat,lng);
-    place={gps:true,near:nc.n,country:nc.country,lat,lng,tz:-new Date().getTimezoneOffset()/60};$("#city").value="";showRes();prev();toast(t("gps_ok"))},fail,{timeout:6000})}catch(e){fail()}};
- $("#saveSetup").onclick=()=>{m.name=$("#nm").value.trim();m.snoozeMin=+$("#sz").value;m.maxSnooze=+$("#ms").value;
-  if(!m.name){toast(t("enter_name"));$("#nm").focus();return}
-  if(!place){toast(t("enter_city"));$("#city").focus();return}
-  m.place=place;S.setupDone=true;S.tab="today";save();render();toast(first?t("saved_first"):t("saved"))};
- if(!first)$("#resetAll").onclick=()=>{const l=S.lang;stopAll();S=fresh();S.lang=l;save();render()};
+    <div class="field"><label for="sz">${t("snooze_len")}</label><select id="sz" class="input">${[3,5,10].map(v=>`<option ${v===d.snoozeMin?"selected":""} value="${v}">${v} ${t("min")}</option>`).join("")}</select></div>
+    <div class="field"><label for="ms">${t("snooze_n")}</label><select id="ms" class="input">${[0,1,2,3].map(v=>`<option ${v===d.maxSnooze?"selected":""} value="${v}">${v}</option>`).join("")}</select></div>
+   </div>${d.place?`<p class="note" id="wakeprev"></p>`:""}</div>`,
+  wire:d=>{const prev=()=>{const el=$("#wakeprev");if(el){const tt=times(d);el.textContent=`${t("fajr")} ${hm(tt.fajr)} · ${t("wakecall")} ${hm(tt.wake)}`}};prev();
+   wireChips("offs",v=>{d.offset=+v;prev()});$("#sz").addEventListener("change",e=>d.snoozeMin=+e.target.value);$("#ms").addEventListener("change",e=>d.maxSnooze=+e.target.value)},
+  valid:()=>true
+ },
+ meet:{
+  html:(d,wiz)=>{const tt=times(d);return`${hd(wiz?"h1":"h2",t("q_meet"),t("tip_meet"))}
+   <div class="card">
+    <div class="row between"><span class="flabel">${esc(S.cls.title)}</span>${chipsHTML("remon",["on","off"],d.reminder.on?"on":"off",v=>t(v))}</div>
+    <div class="tbox"><span class="small muted">${t("meeting_at")}</span><span class="v" style="font-size:18px">${d.place?meetingText(tt):S.cls.fixed+" IST"}</span></div>
+    <div class="field" id="rembefore" ${d.reminder.on?"":"hidden"}><span class="flabel">${t("ring_before_meet")}</span>
+     ${chipsHTML("remoffs",[0,5,10,15,30],d.reminder.before,o=>o?o+" "+t("min"):t("at_start"))}</div>
+    <p class="note" id="remnote"></p>
+   </div>`},
+  wire:d=>{const note=()=>{const tt=times(d);$("#remnote").textContent=d.reminder.on?(d.place?`${t("reminder")} ${hm(tt.remind)}`:""):t("reminder_off_note");$("#remnote").hidden=!$("#remnote").textContent};note();
+   wireChips("remon",v=>{d.reminder.on=v==="on";$("#rembefore").hidden=!d.reminder.on;note()});
+   wireChips("remoffs",v=>{d.reminder.before=+v;note()})},
+  valid:()=>true
+ },
+ summary:{
+  html:d=>{const tt=times(d),cc=CC.find(c=>c[0]===d.phone.cc);
+   const r=(k,v,step)=>`<div class="r"><span class="k">${k}</span><span class="v">${v}</span><button class="linkbtn" data-go="${step}">${t("edit")}</button></div>`;
+   return`${hd("h1",t("q_summary"))}
+   <div class="card"><span class="eyebrow">${t("preview")}</span>
+    <div class="timecard"><div class="tbox"><span class="small muted">${t("fajr")}</span><span class="v">${hm(tt.fajr)}</span></div>
+    <div class="tbox hl"><span class="small muted">${t("wakecall")}</span><span class="v">${hm(tt.wake)}</span></div>
+    <div class="tbox"><span class="small muted">${t("meeting")}</span><span class="v">${hm(tt.cls)}</span></div>
+    <div class="tbox"><span class="small muted">${t("reminder")}</span><span class="v">${tt.remindOn?hm(tt.remind):t("off")}</span></div></div>
+    ${isNaN(tt.fajr)?`<p class="note">${t("highlat")}</p>`:""}</div>
+   <div class="card"><span class="eyebrow">${t("profile")}</span><div class="recap">
+    ${r(t("name"),esc(d.name),0)}
+    ${r(t("whatsapp"),`${esc(d.phone.cc)} ${esc(d.phone.num)}`,1)}
+    ${r(t("referred_by"),(()=>{const x=byCode(d.refCode);return x?esc(x.name):t("none")})(),1)}
+    ${r(t("language"),S.lang==="en"?"English":"தமிழ்",0)}
+    ${r(t("location"),esc(placeName(d.place)),2)}
+    ${r(t("wakecall"),`${d.offset?d.offset+" "+t("min"):t("at_fajr")} · ${t("snooze_n")} ${d.maxSnooze}`,3)}
+    ${r(t("reminder"),d.reminder.on?(d.reminder.before?d.reminder.before+" "+t("min"):t("at_start")):t("off"),4)}
+   </div></div>
+   <p class="note">${t("cloud_note")}</p>`},
+  wire:(d,rerender)=>{screen.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.wizStep=+b.dataset.go;save();rerender()})},
+  valid:()=>true
+ }
+};
+
+function renderOnboarding(){
+ if(!S.draft)S.draft=clone(S.me);
+ if(S.pendingRef&&!S.draft.refCode)S.draft.refCode=S.pendingRef;
+ const d=S.draft,i=S.wizStep,k=STEPS[i],last=i===STEPS.length-1;
+ screen.innerHTML=`
+  <div class="wiztop"><div class="wizbar">${STEPS.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div><span class="wizcount">${i+1}/${STEPS.length}</span></div>
+  ${SEC[k].html(d,true)}
+  <div class="wiznav ${i===0?"solo":""}">
+   ${i>0?`<button class="btn" id="wback">${I.back} ${t("back_btn")}</button>`:""}
+   <button class="btn primary" id="wnext">${last?t("save_start"):t("next")}</button>
+  </div>`;
+ const rerender=()=>{save();render()};
+ SEC[k].wire(d,rerender);
+ const b=$("#wback");if(b)b.onclick=()=>{S.wizStep--;rerender()};
+ $("#wnext").onclick=()=>{
+  if(!SEC[k].valid(d))return;
+  if(!last){S.wizStep++;rerender();return}
+  createProfile();
+ };
+}
+/* simulates writing users/{uid} to Firebase; the real app does this with Firestore */
+function createProfile(){
+ overlay.innerHTML=`<div class="ring" style="justify-content:center;gap:22px">${ARCH}<div class="spin" aria-hidden="true"></div><div class="t" style="font-size:20px">${t("saving_profile")}</div></div>`;
+ phone.classList.toggle("fixedring",window.matchMedia("(max-width:639px)").matches);
+ setTimeout(()=>{S.me=clone(S.draft);finalizeProfile(S.me);S.draft=null;S.wizStep=0;S.setupDone=true;S.tab="today";save();overlay.innerHTML="";render();toast(S.me.status==="active"&&S.me.ref?t("auto_ok",nameOf(S.me.ref)):t("profile_saved"))},1400);
+}
+
+function renderSettings(){
+ const d=clone(S.me),rer=()=>{S.me.name=d.name;save();render()};
+ const keys=["name","phone","location","wake","meet"];
+ screen.innerHTML=`${hd("h1",t("settings_title"))}${accountCard()}${keys.map(k=>`<div class="stack" style="gap:10px">${SEC[k].html(d,false)}</div>`).join("")}
+  <button class="btn primary block" id="saveSet">${t("save")}</button>
+  <button class="btn ghost block" id="resetAll">${t("reset_all")}</button>`;
+ keys.forEach(k=>SEC[k].wire(d,rer));
+ $("#saveSet").onclick=()=>{if(!keys.every(k=>SEC[k].valid(d)))return;S.me=d;save();render();toast(t("saved"))};
+ $("#resetAll").onclick=()=>{const l=S.lang;stopAll();S=fresh();S.lang=l;bindAccount();save();render()};
+ $("#signOut").onclick=()=>{stopAll();S.auth=null;S.role="member";S.tab="today";S.adminView=null;save();render();toast(t("signed_out"))};
 }
 
 /* ---------- TODAY ---------- */
@@ -587,14 +769,15 @@ function flowBar(){
 function renderToday(){
  const tt=times(),r=S.run,d=new Date();
  const wakeStatus=r.wake?pill(...wakeL(r.wake)):r.snoozes?pill(t("snoozed_n",r.snoozes),"warn"):pill(t("scheduled"),"gold");
- const clsStatus=r.cls?pill(...clsL(r.cls)):r.stage==="class"?pill(t("ready"),"gold"):pill(t("waiting"));
+ const clsStatus=r.cls?pill(...clsL(r.cls)):!S.me.reminder.on?pill(t("reminder_off")):r.stage==="class"?pill(t("ready"),"gold"):pill(t("waiting"));
  screen.innerHTML=`
   <div class="stack" style="gap:4px"><span class="eyebrow">${d.toLocaleDateString(S.lang==="ta"?"ta-IN":"en-GB",{weekday:"long",day:"numeric",month:"long"})}</span><h1>${esc(t("salam",S.me.name))}</h1></div>
+  ${statusBanner()}
   ${flowBar()}
   <section class="hero">${ARCH}<div class="glow"></div>
    <span class="eyebrow">${t("fajr")} · ${esc(placeName(S.me.place))}</span>
    <div class="big">${hm(tt.fajr)}</div>
-   <p class="sub">${t("wakecall")} <b>${hm(tt.wake)}</b> · ${t("classcall")} <b>${hm(tt.cls)}</b></p>
+   <p class="sub">${t("wakecall")} <b>${hm(tt.wake)}</b> · ${t("meeting")} <b>${hm(tt.cls)}</b></p>
   </section>
   <div class="card">
    <div class="row between" style="align-items:flex-start">${hd("h2",t("fajr_wakeup"),t("tip_p1",S.me.maxSnooze,S.me.snoozeMin),t("p1"))}${wakeStatus}</div>
@@ -602,16 +785,19 @@ function renderToday(){
   </div>
   <div class="card">
    <div class="row between" style="align-items:flex-start">${hd("h2",esc(S.cls.title),t("tip_p2",S.cls.window),t("p2"))}${clsStatus}</div>
-   ${r.stage==="class"&&!r.cls?`<button class="btn primary block" id="testClass">${I.video} ${t("test_class")}</button>`:""}
+   ${r.stage==="class"&&!r.cls?(S.me.reminder.on?`<button class="btn primary block" id="testClass">${I.video} ${t("test_class")}</button>`:`<a class="btn primary block" id="joinDirect" href="${esc(S.cls.link)}" target="_blank" rel="noopener">${I.video} ${t("join_meeting")}</a>`):""}
   </div>
   ${r.stage==="done"?resultCard():""}
+  ${inviteCard()}
   <p class="note">${t("test_note")}</p>
   <button class="btn ghost block" id="resetDay">${t("reset_day")}</button>
  `;
  const tw=$("#testWake");if(tw)tw.onclick=()=>{unlockAudio();countdown(tw,openWakeRing)};
+ const jd=$("#joinDirect");if(jd)jd.addEventListener("click",()=>{S.run.cls="present";save();showProcessing()});
  const tc=$("#testClass");if(tc)tc.onclick=()=>{unlockAudio();countdown(tc,openClassRing)};
  $("#resetDay").onclick=()=>{stopAll();S.run={stage:"idle",wake:null,snoozes:0,cls:null,date:dkey()};save();render();toast(t("day_reset"))};
  const vr=$("#viewReport");if(vr)vr.onclick=()=>{S.tab="report";save();render()};
+ wireInvite();
 }
 function resultCard(){const r=S.run,s=summary(myFullHistory());
  return`<div class="card"><div class="stack" style="gap:4px"><span class="eyebrow">${t("p3")}</span><h2>${t("todays_result")}</h2></div>
@@ -723,6 +909,7 @@ function renderReport(name,histAll,opt){
     return`<div class="day" title="${fmtDate(h.date)}"><div class="sq ${wakeL(h.wake)[1]}"></div><div class="sq ${clsL(h.cls)[1]}"></div><span class="d">${+h.date.slice(8)}</span></div>`}).join("")}</div>
    <div class="legend"><span>${t("legend_top")}</span><span>${t("legend_bottom")}</span><span><i style="background:var(--ok)"></i>${t("good")}</span><span><i style="background:var(--warn)"></i>${t("snoozed")}</span><span><i style="background:var(--bad)"></i>${t("missed")}</span></div>
   </div>`:""}
+  ${opt.id?referralCard(opt.id):""}
   <div class="card"><h2>${t("daily_log")}</h2><div style="overflow-x:auto">
    <table class="hist"><thead><tr><th>${t("date")}</th><th>${t("wakeup")}</th><th>${t("class")}</th><th>${t("marks")}</th></tr></thead><tbody>
    ${hist.slice().reverse().map(h=>`<tr><td>${fmtDate(h.date)}${h.example?` <span class="tag">${t("ex")}</span>`:""}</td><td>${pill(...wakeL(h.wake))}</td><td>${pill(...clsL(h.cls))}</td><td>${dayMarks(h)}/${maxDay()}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">${t("no_days")}</td></tr>`}
@@ -734,30 +921,33 @@ function renderReport(name,histAll,opt){
 }
 
 /* ---------- ADMIN ---------- */
-function allMembers(){
- return[{id:"me",name:(S.me.name||"—")+" ("+t("you")+")",hist:myFullHistory(),isMe:true},...S.members.map(s=>({...s,example:true}))]}
+function scopeGroup(){return myRole()==="admin"?S.me.groupId:null}
+function allMembers(){const sc=scopeGroup();
+ return people().filter(p=>p.status==="active"&&(!sc||p.groupId===sc)).map(p=>({...p,name:p.id===myId()?p.name+" ("+t("you")+")":p.name,isMe:p.id===myId()}))}
 function renderCommunity(){
  const list=allMembers().map(s=>({...s,sm:summary(s.hist.filter(inRange))}));
  const md=list.reduce((a,s)=>a+s.sm.days,0),pres=list.reduce((a,s)=>a+s.sm.pres,0),woke=list.reduce((a,s)=>a+s.sm.woke,0);
  const withDays=list.filter(s=>s.sm.days),avg=withDays.length?Math.round(withDays.reduce((a,s)=>a+s.sm.att,0)/withDays.length):0;
  screen.innerHTML=`
   ${hd("h1",t("community"),t("tip_community"),t("members_n",list.length))}
+  ${scopeGroup()?`<p class="note">${esc(t("group_scope",groupName(scopeGroup())))}</p>`:""}
   ${rangeBar()}
   <div class="stats">
    <div class="stat"><span class="small muted">${t("present_days")}</span><span class="v">${pres}<small>/${md}</small></span></div>
    <div class="stat"><span class="small muted">${t("wokefajr")}</span><span class="v">${woke}<small>/${md}</small></span></div>
    <div class="stat" style="grid-column:1/-1"><span class="small muted">${t("avg_att")}</span><span class="v">${avg}%</span><div class="meter"><i style="width:${avg}%"></i></div></div>
   </div>
+  ${topRefCard()}
   <div class="card"><div class="list">${list.slice().sort((a,b)=>b.sm.pct-a.sm.pct).map(s=>`
    <button class="li" data-id="${s.id}"><span class="avatar">${initials(s.name)}</span>
     <span class="grow"><span class="name">${esc(s.name)}</span>
-     <span class="mini"><span>${t("att")} <b>${s.sm.att}%</b></span><span>${t("wakeup")} <b>${s.sm.wakePct}%</b></span>${s.example?`<span class="tag">${t("example")}</span>`:""}</span></span>
+     <span class="mini"><span>${t("att")} <b>${s.sm.att}%</b></span><span>${t("wakeup")} <b>${s.sm.wakePct}%</b></span><span>${esc(groupName(s.groupId))}</span>${s.example?`<span class="tag">${t("example")}</span>`:""}</span></span>
     <span class="stack" style="align-items:flex-end;gap:0"><b class="num" style="font-size:20px;color:var(--gold)">${s.sm.grade}</b><span class="small muted">${s.sm.marks}/${s.sm.max}</span></span></button>`).join("")}</div></div>`;
  wireRange();
  screen.querySelectorAll(".li").forEach(b=>b.onclick=()=>{S.adminView=b.dataset.id;save();render()});
 }
 function renderMemberDetail(id){const s=allMembers().find(x=>x.id===id);if(!s){S.adminView=null;return render()}
- renderReport(s.name,s.hist,{back:()=>{S.adminView=null;save();render()}})}
+ renderReport(s.name,s.hist,{id:s.id,back:()=>{S.adminView=null;save();render()}})}
 function renderClassAdmin(){
  const c=S.cls;
  screen.innerHTML=`
@@ -768,7 +958,7 @@ function renderClassAdmin(){
     <div class="chips"><button class="chip" id="mAfter" aria-pressed="${c.mode==="after"}">${t("after_mode")}</button><button class="chip" id="mFixed" aria-pressed="${c.mode==="fixed"}">${t("fixed_mode")}</button></div></div>
    <div class="grid2">
     <div class="field" ${c.mode==="after"?"":"hidden"} id="fAfter"><label for="ca">${t("min_after")}</label><input id="ca" class="input" type="number" min="0" value="${c.after}"></div>
-    <div class="field" ${c.mode==="fixed"?"":"hidden"} id="fFixed"><label for="cf">${t("time")}</label><input id="cf" class="input" type="time" value="${c.fixed}"></div>
+    <div class="field" ${c.mode==="fixed"?"":"hidden"} id="fFixed"><label for="cf">${t("time")} (IST)</label><input id="cf" class="input" type="time" value="${c.fixed}"></div>
     <div class="field"><label for="cw">${t("join_window")}</label><select id="cw" class="input">${[5,10,15,20].map(v=>`<option ${v===c.window?"selected":""} value="${v}">${v} ${t("min")}</option>`).join("")}</select></div>
    </div>
    <div class="field"><label for="cl">${t("link")}</label><input id="cl" class="input" inputmode="url" value="${esc(c.link)}"></div>
@@ -776,7 +966,7 @@ function renderClassAdmin(){
   </div>
   <button class="btn primary block" id="saveCls">${t("save")}</button>`;
  let mode=c.mode;
- const prev=()=>{const place=S.me.place||{n:"Riyadh",country:"Saudi Arabia",lat:24.7136,lng:46.6753,tz:3};const old=S.cls;S.cls={...old,mode,after:+$("#ca").value||0,fixed:$("#cf").value||"05:45"};const tt=times(place);S.cls=old;
+ const prev=()=>{const place=S.me.place||{n:"Riyadh",country:"Saudi Arabia",lat:24.7136,lng:46.6753,tz:3};const old=S.cls;S.cls={...old,mode,after:+$("#ca").value||0,fixed:$("#cf").value||"06:00"};const tt=times(S.me,place);S.cls=old;
   $("#cprev").textContent=t("class_prev",placeName(place),hm(tt.cls),hm(tt.fajr))};
  prev();
  const setMode=v=>{mode=v;$("#mAfter").setAttribute("aria-pressed",v==="after");$("#mFixed").setAttribute("aria-pressed",v==="fixed");$("#fAfter").hidden=v!=="after";$("#fFixed").hidden=v!=="fixed";prev()};
@@ -799,6 +989,140 @@ function renderRules(){
  prev();screen.querySelectorAll("input").forEach(i=>i.addEventListener("input",prev));
  $("#saveRules").onclick=()=>{S.rules=read();save();toast(t("rules_saved"))};
 }
+
+/* ---------- login, roles, referrals, approvals ---------- */
+/* Initial super admin. Only a SHA-256 fingerprint of the email is kept in this page. */
+const SUPER_HASHES=["e2c3050e8b8a635a4cb670c2b9fa01a29a0c33d343fc4d61d9604e38d98879ed"];
+async function sha256(txt){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));return[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function renderLogin(prov){
+ if(!prov){
+  screen.innerHTML=`${brandHero()}${hd("h1",t("login_title"),t("tip_login"))}
+   <div class="stack" style="gap:10px"><button class="btn block lg" id="gBtn">${I.google} ${t("google")}</button>
+   <button class="btn block lg" id="aBtn">${I.apple} ${t("apple")}</button></div>
+   <div class="field"><span class="flabel">${t("language")}</span>${chipsHTML("langs",["en","ta"],S.lang,v=>v==="en"?"English":"தமிழ்")}</div>
+   <p class="note">${t("login_note")}</p>`;
+  wireChips("langs",v=>{S.lang=v;save();render()});
+  $("#gBtn").onclick=()=>renderLogin("google");$("#aBtn").onclick=()=>renderLogin("apple");
+  return;
+ }
+ /* stands in for the Google / Apple account picker */
+ screen.innerHTML=`${brandHero()}<button class="btn ghost" id="lback" style="align-self:flex-start;padding-left:0">${I.back} ${t("back_btn")}</button>
+  ${hd("h1",t("acct_title"))}
+  <div class="card"><div class="field"><label for="em">${t("email")}</label><input id="em" class="input" type="email" inputmode="email" autocomplete="email" placeholder="${t("email_ph")}"></div>
+  <button class="btn primary block" id="lgo">${prov==="google"?I.google:I.apple} ${t("cont")}</button></div>
+  <p class="note">${t("login_note")}</p>`;
+ $("#lback").onclick=()=>renderLogin();
+ const go=async()=>{const email=$("#em").value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast(t("bad_email"));$("#em").focus();return}
+  overlay.innerHTML=`<div class="ring" style="justify-content:center;gap:22px">${ARCH}<div class="spin" aria-hidden="true"></div><div class="t" style="font-size:20px">${t("signing_in")}</div></div>`;
+  phone.classList.toggle("fixedring",window.matchMedia("(max-width:639px)").matches);
+  let h="";try{h=await sha256(email)}catch(e){}
+  setTimeout(()=>{
+   if(!S.accounts[email])S.accounts[email]=newAccount(email);
+   if(SUPER_HASHES.includes(h)&&!S.roles[email])S.roles[email]="superadmin";
+   S.auth={provider:prov,email};S.role="member";S.tab="today";S.adminView=null;bindAccount();
+   overlay.innerHTML="";save();render();toast(t("signed_as",email))},700)};
+ $("#lgo").onclick=go;$("#em").addEventListener("keydown",e=>{if(e.key==="Enter")go()});$("#em").focus();
+}
+function roleLabel(v){return t({member:"r_member",admin:"r_admin",superadmin:"r_super"}[v])}
+function accountCard(){if(!S.auth)return"";const r=myRole();
+ return`<div class="card"><div class="row between" style="align-items:flex-start"><div class="stack" style="gap:2px;min-width:0"><span class="small muted">${t("account")}</span>
+  <b style="overflow-wrap:anywhere">${esc(S.auth.email)}</b></div>${pill(roleLabel(r),r==="member"?"":"gold")}</div>
+  <button class="btn block" id="signOut">${t("sign_out")}</button></div>`}
+
+/* everyone the prototype knows: signed-up accounts plus sample members */
+function accHist(a){const h=[...a.myHistory];if(a.run.stage==="done")h.push({date:a.run.date,wake:a.run.wake,snoozes:a.run.snoozes,cls:a.run.cls});return h}
+function people(){
+ const accs=Object.values(S.accounts).filter(a=>a.setupDone).map(a=>({id:"acc:"+a.email,email:a.email,name:a.me.name,code:a.me.code,ref:a.me.ref,groupId:a.me.groupId,joined:a.me.joined,status:a.me.status,hist:accHist(a),isAcc:true}));
+ return[...accs,...S.members.map(m=>({...m,status:"active",example:true})),...S.pending.map(p=>({...p,status:"pending",example:true}))]}
+function myId(){return S.auth?"acc:"+S.auth.email:""}
+function canon(id){return id==="me"?myId():id}
+function findP(id){id=canon(id);return people().find(p=>p.id===id)}
+function nameOf(id){const p=findP(id);return p?p.name+(p.id===myId()?" ("+t("you")+")":""):"?"}
+function refOf(id){const p=findP(id);return p?p.ref:null}
+function chainIds(id){const out=[];let r=refOf(id),g=0;while(r&&g++<20){out.push(r);r=refOf(r)}return out}
+function invitedBy(id){id=canon(id);return people().filter(p=>p.status==="active"&&p.ref===id)}
+function groupName(gid){return(S.groups.find(g=>g.id===gid)||{}).name||"—"}
+
+const CODECH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function genCode(name){const used=people().map(p=>p.code),base=(name.normalize("NFKD").replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,5))||"FAJR";let c;
+ do{c=base+"-"+Array.from({length:3},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("")}while(used.includes(c));return c}
+function byCode(code){code=(code||"").trim().toUpperCase();return code?people().find(p=>p.status==="active"&&p.code===code&&p.id!==myId())||null:null}
+/* referral = approved straight away into the referrer's group; no referral = admin approval. Admins are always active. */
+function finalizeProfile(me){const r=byCode(me.refCode);me.ref=r?r.id:null;me.code=me.code||genCode(me.name);
+ me.status=(r||isAdmin())?"active":"pending";me.groupId=r?r.groupId:null;me.joined=dkey()}
+function shareLink(code){return"https://adetivedesk.github.io/fajarMovment/#ref-"+code}
+function refField(d){return`<div class="field"><div class="hd"><label for="rc">${t("ref_code")}</label><button class="ib" aria-expanded="false" aria-controls="tipref" aria-label="${t("info")}">i</button></div>
+  <p class="tip" id="tipref" hidden>${t("tip_ref")}</p>
+  <input id="rc" class="input" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="${t("ref_ph")}" value="${esc(d.refCode||"")}"><div class="locres" id="refres"></div></div>`}
+function wireRefField(d){const i=$("#rc");if(!i)return;
+ const show=()=>{const v=i.value.trim(),r=byCode(v),el=$("#refres");
+  if(r){el.className="locres ok";el.innerHTML=I.check+`<span>${esc(t("ref_ok",r.name))}</span>`}
+  else if(v.length>=7){el.className="locres bad";el.innerHTML=I.x+`<span>${t("ref_bad")}</span>`}
+  else{el.className="locres";el.innerHTML=""}};
+ show();i.addEventListener("input",()=>{d.refCode=i.value.toUpperCase();show()})}
+function statusBanner(){
+ if(S.me.status==="pending")return`<div class="banner"><div class="row" style="gap:8px">${I.clock}<b>${t("pending_title")}</b></div><p class="small">${t("pending_body")}</p><p class="small muted">${t("pending_hint")}</p></div>`;
+ if(S.me.status==="blocked")return`<div class="banner bad"><div class="row" style="gap:8px">${I.x}<b>${t("blocked_title")}</b></div><p class="small">${t("blocked_body")}</p></div>`;
+ return`<div class="row wrap">${S.me.groupId?pill(t("group")+": "+esc(groupName(S.me.groupId)),"ok"):""}${isAdmin()?pill(roleLabel(myRole()),"gold"):""}</div>`}
+function inviteCard(){if(!S.me.code)return"";return`<div class="card">${hd("h2",t("invite_title"),t("tip_invite"))}
+  <div class="row between"><span class="small muted">${t("your_code")}</span><span class="code">${S.me.code}</span></div>
+  <input class="input" id="shareLink" readonly value="${esc(shareLink(S.me.code))}" aria-label="${t("share_app")}">
+  <button class="btn primary block" id="shareBtn">${I.share} ${t("share_app")}</button></div>`}
+function wireInvite(){const b=$("#shareBtn");if(!b)return;
+ b.onclick=async()=>{const url=shareLink(S.me.code),text=t("share_text",S.me.code);
+  try{if(navigator.share){await navigator.share({title:"The Fajr Movement",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(text+" "+url);toast(t("copied"))}catch(e){const i=$("#shareLink");i.focus();i.select();toast(t("copy_fail"))}}}
+function referralCard(id){id=canon(id);const up=chainIds(id).reverse(),inv=invitedBy(id),r=refOf(id),p=findP(id);
+ const row=(k,v)=>`<div class="r"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+ return`<div class="card"><h2>${t("referrals")}</h2><div class="recap">
+  ${row(t("referred_by"),r?esc(nameOf(r)):t("none"))}
+  ${up.length?row(t("chain"),`<span class="small">${[...up,id].map(x=>esc(nameOf(x))).join(" → ")}</span>`):""}
+  ${row(t("invited")+` (${inv.length})`,inv.length?inv.map(m=>esc(nameOf(m.id))).join(", "):t("none"))}
+  ${p&&p.code?row(t("your_code"),`<span class="code" style="font-size:15px">${p.code}</span>`):""}
+ </div></div>`}
+function topRefCard(){
+ const sc=scopeGroup(),pool=people().filter(m=>m.status==="active"&&m.ref&&m.joined>=S.range.from&&m.joined<=S.range.to&&(!sc||m.groupId===sc));
+ const cnt={};pool.forEach(m=>cnt[m.ref]=(cnt[m.ref]||0)+1);
+ const rows=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return`<div class="card">${hd("h2",t("top_ref"),t("tip_topref"))}${rows.length?`<div class="list">${rows.map(([id,n])=>`<div class="li"><span class="avatar">${initials(nameOf(id))}</span>
+  <span class="grow"><span class="name">${esc(nameOf(id))}</span><span class="mini">${pool.filter(m=>m.ref===id).map(m=>esc(nameOf(m.id))).join(", ")}</span></span>
+  <b class="num" style="font-size:20px;color:var(--gold)">${n}</b></div>`).join("")}</div>`:`<p class="small muted">${t("no_ref_period")}</p>`}</div>`}
+function pendingList(){return isAdmin()?people().filter(p=>p.status==="pending"):[]}
+function renderApprovals(){
+ const list=pendingList(),sc=scopeGroup(),groups=sc?S.groups.filter(g=>g.id===sc):S.groups;
+ screen.innerHTML=`${hd("h1",t("approvals_title"),t("tip_approvals"),t("nav_approvals"))}
+ ${list.length?list.map(p=>{const up=chainIds(p.id).reverse();return`<div class="card" data-id="${esc(p.id)}">
+  <div class="row"><span class="avatar">${initials(p.name)}</span><div class="stack" style="gap:2px;min-width:0"><b>${esc(p.name)}</b>
+   <span class="small muted">${esc(p.email||"")}</span>
+   <span class="small muted">${t("referred_by")}: ${p.ref?esc(nameOf(p.ref)):t("none")} · ${t("joined")} ${fmtDate(p.joined)}</span></div></div>
+  ${up.length>1?`<p class="small muted">${t("chain")}: ${[...up.map(nameOf),p.name].map(esc).join(" → ")}</p>`:""}
+  <div class="field"><label>${t("group")}<select class="input" data-g style="margin-top:6px">${groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("")}</select></label></div>
+  <div class="grid2"><button class="btn" data-act="reject">${t("reject")}</button><button class="btn primary" data-act="approve">${t("approve")}</button></div></div>`}).join("")
+  :`<div class="card"><p class="muted">${t("no_pending")}</p></div>`}`;
+ screen.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+  const card=b.closest("[data-id]"),id=card.dataset.id,g=card.querySelector("[data-g]").value,ok=b.dataset.act==="approve",p=findP(id),nm=p.name;
+  if(p.isAcc){const a=S.accounts[p.email];if(ok){a.me.status="active";a.me.groupId=g}else a.me.status="blocked"}
+  else{const i=S.pending.findIndex(x=>x.id===id),q=S.pending.splice(i,1)[0];if(ok)S.members.push({...q,groupId:g,joined:dkey(),hist:[]})}
+  save();render();toast(ok?t("approved",nm):t("rejected",nm))});
+}
+/* super admin only: promote or demote by account */
+function renderRoles(){
+ if(myRole()!=="superadmin"){S.tab="community";return render()}
+ const list=people().filter(p=>p.status==="active");
+ screen.innerHTML=`${hd("h1",t("roles_title"),t("tip_roles"),t("nav_roles"))}
+  <div class="card"><div class="list">${list.map(p=>{const r=S.roles[p.email]||"member";return`<div class="li"><span class="avatar">${initials(p.name)}</span>
+   <span class="grow"><span class="name">${esc(nameOf(p.id))}</span><span class="mini"><span>${esc(p.email)}</span><span>${esc(groupName(p.groupId))}</span>${p.example?`<span class="tag">${t("example")}</span>`:""}</span></span>
+   <select class="input" style="width:auto;padding:6px 8px;font-size:13px" data-email="${esc(p.email)}" aria-label="${t("your_role")}: ${esc(p.name)}">${["member","admin","superadmin"].map(v=>`<option value="${v}" ${v===r?"selected":""}>${roleLabel(v)}</option>`).join("")}</select></div>`}).join("")}</div></div>`;
+ screen.querySelectorAll("select[data-email]").forEach(sel=>sel.onchange=()=>{
+  const email=sel.dataset.email,v=sel.value,supers=Object.entries(S.roles).filter(([,r])=>r==="superadmin").length;
+  if(S.roles[email]==="superadmin"&&v!=="superadmin"&&supers<=1){toast(t("last_super"));sel.value="superadmin";return}
+  if(v==="member")delete S.roles[email];else S.roles[email]=v;
+  const p=list.find(x=>x.email===email);save();toast(t("role_saved",p?p.name:email,roleLabel(v)));
+  if(email===S.auth.email)render()});
+}
+/* referral links open the app as #ref-CODE and prefill registration */
+try{const m=location.hash.match(/^#ref-([A-Za-z0-9-]+)$/);if(m){S.pendingRef=m[1].toUpperCase();save()}}catch(e){}
 
 render();
 })();
