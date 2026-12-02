@@ -34,6 +34,20 @@
 | Firebase | Free **Spark** plan, project under the owner's Google account | No card needed. Server logic is designed for Spark (see below). |
 | Store accounts | Not now | Not needed until Phase 6. Create the Google Play account about **4 weeks before launch** because of the 14-day closed test. |
 | First group | `TAMILNADU_MALE` | More groups can be added later from the admin dashboard |
+| Test phone | Motorola (close to standard Android) | Fewest battery-saver problems. Other brands are tested in the Phase 6 closed test. |
+
+## Phase 0 status (2026-12-02)
+
+- [x] Flutter app `app/` (fajarMov, `com.fajarmov.app`, version 0.1), brand screen with installed version
+- [x] Release keystore created outside the repo (`fajarMov-secrets/`). **Owner to back it up twice.**
+- [x] Signing secrets stored in GitHub Actions secrets
+- [x] CI: analyze → test → signed APK `0.1.<build>` + `latest.json` → GitHub Release (main = latest, `phase-*` = pre-release). First build **0.1.1** passed; release certificate verified in the APK.
+- [x] Firebase project **`fajarmov-7f51d`** (Spark, free) under the owner's Google account. Analytics and Gemini off.
+  - Android app registered: `com.fajarmov.app`, app ID `1:670128663023:android:938497e2b65b5a23b7ee1a`
+  - SHA-1 and SHA-256 of the release key added (needed for Google sign-in)
+- [ ] Owner installs 0.1.x on the Motorola and confirms the version shows
+- [ ] Merge to `main` → first full release, and a second build with a higher version
+- Deferred to Phase 1: `google-services.json` (after enabling Google sign-in), Firestore setup
 
 ## Running on the free Spark plan
 
